@@ -418,6 +418,114 @@
       <div class="divider"></div>
 
       <div class="form-section" id="booking-form-section">
+
+        <!-- ── INFORMED CONSENT ── -->
+        <div id="informed-consent-box" style="
+          border: 1.5px solid var(--cream-dark);
+          border-radius: var(--radius-sm);
+          margin-bottom: 20px;
+          overflow: hidden;
+          transition: var(--transition);
+        ">
+          <!-- Header consent (klik untuk expand/collapse) -->
+          <div id="consent-header" onclick="toggleConsent()" style="
+            background: linear-gradient(135deg, var(--teal-deep), var(--teal-mid));
+            padding: 14px 18px; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+          ">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:18px;">📋</span>
+              <div>
+                <div style="font-size:14px;font-weight:700;color:white;">Informed Consent Konsultasi</div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.8);">Wajib dibaca & disetujui sebelum mendaftar</div>
+              </div>
+            </div>
+            <span id="consent-chevron" style="color:white;font-size:16px;transition:transform 0.3s;">▼</span>
+          </div>
+
+          <!-- Isi consent (scrollable) -->
+          <div id="consent-content" style="
+            max-height: 320px; overflow-y: auto;
+            padding: 18px 18px 14px; background: #fffef9;
+            font-size: 13px; color: var(--text-mid); line-height: 1.75;
+            border-bottom: 1px solid var(--cream-dark);
+          ">
+            <p style="font-style:italic;color:var(--teal-deep);margin-bottom:14px;">
+              Assalamu'alaikum. Terima kasih atas kepercayaan Saudara dalam memilih Layanan Konsultasi HealMind — AwareMind Indonesia.
+            </p>
+            <p style="margin-bottom:14px;">
+              Bismillah... kita akan bersama-sama mengikhtiarkan pertolongan Allah atas situasi dan kondisi yang Saudara alami saat ini 😊
+            </p>
+            <p style="margin-bottom:16px;">
+              Sebelum sesi konsultasi berlangsung, harap membaca Informed Consent berikut ini secara perlahan, memahaminya, kemudian memberikan pernyataan persetujuan sebagai tanda bahwa Saudara sudah mendapat informasi yang lengkap dan menyetujui prosedur serta ketentuan yang berlaku.
+            </p>
+
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">📌 Prosedur Konsultasi</div>
+            <ol style="padding-left:18px;margin-bottom:16px;">
+              <li style="margin-bottom:5px;">Membaca dan memberi pernyataan persetujuan pada Informed Consent ini.</li>
+              <li style="margin-bottom:5px;">Mengisi Form Data Klien.</li>
+              <li style="margin-bottom:5px;">Mengikuti konsultasi selama 60 menit untuk 1 sesi.</li>
+              <li style="margin-bottom:5px;">Mengisi form feedback bagi psikolog/konselor.</li>
+              <li style="margin-bottom:5px;">Melakukan sesi lanjutan jika diperlukan berdasarkan arahan dari psikolog/konselor.</li>
+            </ol>
+
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">📋 Ketentuan Konsultasi</div>
+            <ol style="padding-left:18px;margin-bottom:16px;">
+              <li style="margin-bottom:6px;">Harap hadir tepat waktu. Segera konfirmasi pada Admin jika akan terlambat atau memiliki kendala.</li>
+              <li style="margin-bottom:6px;">Jika terlambat hadir tanpa konfirmasi dan konselor sudah menunggu selama 15 menit, maka di menit ke-16 konselor akan meninggalkan ruangan dan sesi dianggap dibatalkan. Uang pendaftaran tidak dapat dikembalikan.</li>
+              <li style="margin-bottom:6px;">Keterlambatan harap disampaikan kepada Admin maksimal 30 menit sebelum jadwal konsultasi. Waktu keterlambatan dihitung sebagai waktu konsultasi.</li>
+              <li style="margin-bottom:6px;">Pembatalan sesi dapat dilakukan dengan pengembalian dana dikurangi biaya admin Rp22.500,- untuk sesi individu.</li>
+              <li style="margin-bottom:6px;">Sesi dapat dibatalkan/dijadwalkan ulang dengan konfirmasi kepada Admin paling lambat 30 menit sebelum sesi dimulai. Jika tidak ada konfirmasi, uang pendaftaran hangus.</li>
+              <li style="margin-bottom:6px;">Jika membatalkan/meminta penjadwalan ulang saat konselor sudah hadir di ruang meeting, uang pendaftaran hangus.</li>
+              <li style="margin-bottom:6px;">Penjadwalan ulang harus dikonfirmasi ke Admin dalam maksimal 30 hari setelah invoice terbayar. Maksimal pelaksanaan sesi pengganti adalah 35 hari sejak invoice terbayar.</li>
+              <li style="margin-bottom:6px;">Harap berada di tempat yang kondusif: tidak ada orang lain di ruangan, tidak bising, tidak di tempat umum, tidak sedang berkendara, dan tidak di ruangan gelap.</li>
+              <li style="margin-bottom:6px;">Wajib menyalakan mikrofon dan kamera, kecuali jika sinyal terkendala atau mati listrik.</li>
+              <li style="margin-bottom:6px;">Tidak diperkenankan melakukan screenshot atau perekaman selama sesi berlangsung.</li>
+            </ol>
+
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">🕌 Pendekatan yang Digunakan</div>
+            <p style="margin-bottom:16px;">
+              Dalam pelaksanaan konsultasi ini kami menggunakan pendekatan Psikologi dalam perspektif Islam, yang dikolaborasikan dengan pendekatan lain yang selaras dengan prinsip-prinsip Islam.
+            </p>
+
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">💡 Manfaat dan Risiko</div>
+            <p style="margin-bottom:16px;">
+              Konsultasi ini diharapkan dapat membantu Saudara menguraikan isi pikiran, perasaan, mengatasi permasalahan maupun mengembangkan diri. Konsultasi ini tidak memiliki risiko yang membahayakan secara fisik, namun sebagian orang mungkin merasakan dampak psikologis (misalnya, perasaan tidak nyaman) karena membahas hal-hal yang bersifat pribadi. Tidak semua masalah akan selesai dalam satu atau beberapa sesi, sehingga dianjurkan mengikuti seluruh sesi yang direncanakan untuk hasil yang lebih optimal.
+            </p>
+
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">🔒 Jaminan Kerahasiaan</div>
+            <p style="margin-bottom:8px;">
+              Kerahasiaan dan kesejahteraan Saudara akan sangat dijaga oleh psikolog/konselor. Seluruh informasi yang Saudara berikan — baik berupa formulir, hasil konsultasi, hasil tes (jika ada), maupun percakapan selama sesi berlangsung — akan dijaga kerahasiaannya sehingga privasi dan identitas Saudara tetap terlindungi.
+            </p>
+          </div>
+
+          <!-- Scroll hint -->
+          <div id="consent-scroll-hint" style="
+            text-align:center; padding:7px; font-size:11px; color:var(--text-light);
+            background:#fffef9; border-bottom:1px solid var(--cream-dark);
+          ">↕ Scroll untuk membaca seluruh dokumen</div>
+
+          <!-- Checkbox persetujuan -->
+          <div style="padding:14px 18px; background:var(--white);">
+            <label style="
+              display:flex; align-items:flex-start; gap:12px; cursor:pointer;
+              font-size:13px; color:var(--text-dark); line-height:1.6;
+            ">
+              <input type="checkbox" id="f-consent" onchange="onConsentChange()"
+                style="width:18px;height:18px;margin-top:2px;flex-shrink:0;
+                       accent-color:var(--teal-deep);cursor:pointer;">
+              <span>
+                Saya sudah membaca dan memahami semua informasi di atas. Bersama ini, saya menyatakan
+                <strong>kesediaan dan persetujuan</strong> untuk mengikuti konsultasi sesuai ketentuan yang berlaku.
+              </span>
+            </label>
+            <div class="field-error" id="err-consent" style="margin-top:8px;display:none;">
+              ⚠️ Harap baca dan centang persetujuan di atas untuk melanjutkan.
+            </div>
+          </div>
+        </div>
+        <!-- ── END INFORMED CONSENT ── -->
+
         <div class="slot-summary" id="slot-summary"></div>
         <div class="form-row">
           <div class="form-group"><label>Nama Lengkap *</label><input type="text" id="f-nama" placeholder="Nama kamu"><div class="field-error" id="err-nama">Wajib diisi.</div></div>
@@ -430,7 +538,7 @@
         <div class="form-row">
           <div class="form-group">
             <label>Jenis Kelamin *</label>
-            <select id="f-gender"><option value="">-- Pilih --</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option><option value="Lainnya">Lainnya</option></select>
+            <select id="f-gender"><option value="">-- Pilih --</option><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select>
             <div class="field-error" id="err-gender">Wajib dipilih.</div>
           </div>
           <div class="form-group">
@@ -797,7 +905,12 @@ function selectSlot(el, slot) {
   setTimeout(() => document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
 }
 
-function closeModal() { document.getElementById('booking-overlay').classList.remove('open'); document.body.style.overflow = ''; selectedKonselor = null; selectedSlot = null; }
+function closeModal() {
+  // Reset consent
+  const cb = document.getElementById('f-consent');
+  if (cb) { cb.checked = false; onConsentChange(); }
+  const err = document.getElementById('err-consent');
+  if (err) err.style.display = 'none'; document.getElementById('booking-overlay').classList.remove('open'); document.body.style.overflow = ''; selectedKonselor = null; selectedSlot = null; }
 
 function validateField(id, isValid) {
   const el = document.getElementById(id);
@@ -817,6 +930,16 @@ async function submitBooking() {
   const durasi = document.getElementById('f-durasi').value;
   const topik = document.getElementById('f-topik').value.trim();
   const cerita = document.getElementById('f-cerita').value.trim();
+
+  // Validasi informed consent
+  const consent = document.getElementById('f-consent').checked;
+  if (!consent) {
+    document.getElementById('err-consent').style.display = 'block';
+    document.getElementById('informed-consent-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('⚠️ Harap baca dan setujui Informed Consent terlebih dahulu.', 'error');
+    return;
+  }
+  document.getElementById('err-consent').style.display = 'none';
 
   let ok = true;
   ok &= validateField('f-nama', !!nama);
@@ -1014,6 +1137,31 @@ function showToast(msg, type) {
 }
 function escHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function escAttr(s) { return escHtml(s).replace(/`/g, '&#96;'); }
+
+
+// ── INFORMED CONSENT HELPERS ──────────────────────────────────────────
+function toggleConsent() {
+  const content = document.getElementById('consent-content');
+  const chevron = document.getElementById('consent-chevron');
+  const isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+  if (isOpen) {
+    content.style.maxHeight = '0px';
+    content.style.padding = '0 18px';
+    chevron.style.transform = 'rotate(-90deg)';
+  } else {
+    content.style.maxHeight = '320px';
+    content.style.padding = '18px 18px 14px';
+    chevron.style.transform = 'rotate(0deg)';
+  }
+}
+function onConsentChange() {
+  const checked = document.getElementById('f-consent').checked;
+  const box = document.getElementById('informed-consent-box');
+  const err = document.getElementById('err-consent');
+  err.style.display = 'none';
+  box.style.borderColor = checked ? 'var(--teal-mid)' : 'var(--cream-dark)';
+  box.style.boxShadow = checked ? '0 0 0 3px rgba(42,138,151,0.1)' : 'none';
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   showView('landing'); loadKonselor();
