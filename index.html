@@ -7,30 +7,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    /* Tema Baru: AwareMind Gradient (Biru ke Ungu) */
-    --teal-deep: #7b40df;   /* Ungu AwareMind */
-    --teal-mid: #5e61e6;    /* Ungu-Biru (Indigo) */
-    --teal-light: #4884ee;  /* Biru AwareMind */
-    
-    --sage: #a78bfa;        /* Ungu Muda */
-    --sage-light: #ddd6fe;  /* Ungu Sangat Muda */
-    
-    --cream: #f4f6fb;       /* Background Utama (Biru sangat pudar) */
-    --cream-dark: #e2e6f0;  /* Background Aksen/Garis */
-    
-    --text-dark: #161825;   /* Teks Hitam-Biru Gelap */
-    --text-mid: #3a3f58;    /* Teks Abu-Biru */
-    --text-light: #64708d;  /* Teks Pudar */
-    
+    --teal-deep: #7b40df;
+    --teal-mid: #5e61e6;
+    --teal-light: #4884ee;
+
+    --sage: #a78bfa;
+    --sage-light: #ddd6fe;
+
+    --cream: #f4f6fb;
+    --cream-dark: #e2e6f0;
+
+    --text-dark: #161825;
+    --text-mid: #3a3f58;
+    --text-light: #64708d;
+
     --white: #ffffff;
-    --gold: #f59e0b;        /* Kuning (Tetap) */
-    --error: #ef4444;       /* Merah (Tetap) */
-    --success: #10b981;     /* Hijau (Tetap) */
-    
+    --gold: #f59e0b;
+    --error: #ef4444;
+    --success: #10b981;
+
     --shadow-sm: 0 2px 12px rgba(94, 97, 230, 0.08);
     --shadow-md: 0 8px 32px rgba(94, 97, 230, 0.12);
     --shadow-lg: 0 20px 60px rgba(94, 97, 230, 0.18);
-    
+
     --radius: 16px;
     --radius-sm: 8px;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -43,11 +42,10 @@
   ::-webkit-scrollbar-track { background: var(--cream-dark); }
   ::-webkit-scrollbar-thumb { background: var(--teal-mid); border-radius: 3px; }
 
-  /* HEADER */
   header { background: var(--white); border-bottom: 1px solid var(--cream-dark); padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
   .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 68px; }
   .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--teal-light), var(--teal-deep)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--white); }
+  .logo-icon { width: 38px; height: 38px; background: linear-gradient(135deg, var(--teal-light), var(--teal-deep)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--white); font-weight:700; font-family:'Playfair Display', serif; }
   .logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--teal-deep); }
   .logo-sub { font-size: 11px; color: var(--text-light); letter-spacing: 0.05em; }
   nav { display: flex; gap: 8px; align-items: center; }
@@ -57,12 +55,10 @@
   .nav-solid { background: var(--teal-deep); color: var(--white); }
   .nav-solid:hover { background: var(--teal-mid); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 
-  /* VIEWS */
   .view { display: none; animation: fadeIn 0.4s ease; }
   .view.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* HERO */
   .hero { background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal-mid) 50%, var(--teal-deep) 100%); color: var(--white); padding: 80px 24px; text-align: center; position: relative; overflow: hidden; }
   .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
   .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.95); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; position: relative; }
@@ -77,19 +73,16 @@
   .stat-num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; }
   .stat-label { font-size: 13px; opacity: 0.75; }
 
-  /* SECTION */
   .section { max-width: 1100px; margin: 0 auto; padding: 60px 24px; }
   .section-head { text-align: center; margin-bottom: 32px; }
   .section-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(24px, 4vw, 36px); color: var(--teal-deep); margin-bottom: 10px; }
   .section-head p { color: var(--text-light); font-size: 16px; max-width: 500px; margin: 0 auto; }
 
-  /* MODE TOGGLE */
   .mode-toggle { display: inline-flex; background: var(--white); border-radius: 30px; padding: 4px; box-shadow: var(--shadow-sm); margin: 0 auto 28px; }
   .mode-btn { padding: 8px 22px; border-radius: 22px; border: none; background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-light); transition: var(--transition); font-family: 'DM Sans', sans-serif; }
   .mode-btn.active { background: var(--teal-deep); color: var(--white); }
   .mode-toggle-wrap { text-align: center; }
 
-  /* FILTER CHIPS */
   .filter-bar { background: var(--white); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow-sm); margin-bottom: 28px; }
   .filter-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
   .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -102,7 +95,6 @@
   .clear-filter { background: transparent; border: none; color: var(--teal-mid); font-size: 13px; cursor: pointer; font-weight: 600; padding: 4px 8px; }
   .clear-filter:hover { text-decoration: underline; }
 
-  /* KONSELOR CARDS */
   .konselor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
   .konselor-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition); cursor: pointer; position: relative; display: flex; flex-direction: column; }
   .konselor-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
@@ -127,7 +119,6 @@
   .card-btn.secondary:hover { background: var(--cream); }
   .card-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* JADWAL TIMELINE VIEW */
   .timeline { display: flex; flex-direction: column; gap: 16px; }
   .day-group { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
   .day-header { padding: 14px 20px; background: linear-gradient(135deg, var(--teal-light), var(--teal-mid)); color: var(--white); display: flex; justify-content: space-between; align-items: baseline; }
@@ -141,10 +132,9 @@
   .ts-konselor { font-size: 13px; color: var(--text-mid); }
   .ts-spec { font-size: 11px; color: var(--text-light); }
 
-  /* MODAL */
   .overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(22, 24, 37, 0.65); backdrop-filter: blur(4px); align-items: flex-start; justify-content: center; overflow-y: auto; padding: 40px 20px; }
   .overlay.open { display: flex; animation: fadeIn 0.25s ease; }
-  .modal { background: var(--white); border-radius: 20px; width: 100%; max-width: 600px; box-shadow: var(--shadow-lg); overflow: hidden; position: relative; }
+  .modal { background: var(--white); border-radius: 20px; width: 100%; max-width: 620px; box-shadow: var(--shadow-lg); overflow: hidden; position: relative; }
   .modal-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--cream); border: none; cursor: pointer; font-size: 16px; color: var(--text-mid); display: flex; align-items: center; justify-content: center; transition: var(--transition); z-index: 10; }
   .modal-close:hover { background: var(--cream-dark); }
   .modal-header { padding: 28px 28px 20px; border-bottom: 1px solid var(--cream-dark); display: flex; gap: 16px; align-items: center; }
@@ -156,20 +146,30 @@
   .modal-section { margin-bottom: 24px; }
   .modal-section h4 { font-size: 13px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
 
-  /* WEEK SLOTS */
   .week-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
   .week-tab { padding: 6px 12px; border-radius: 16px; background: var(--cream); border: 1.5px solid transparent; font-size: 12px; cursor: pointer; color: var(--text-mid); font-family: 'DM Sans', sans-serif; }
   .week-tab.active { background: var(--teal-deep); color: var(--white); border-color: var(--teal-deep); }
 
-  .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-  .slot { padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--cream-dark); background: var(--cream); font-size: 13px; font-weight: 500; color: var(--text-mid); cursor: pointer; transition: var(--transition); text-align: center; }
+  .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+  .slot { padding: 10px 8px; border-radius: var(--radius-sm); border: 1.5px solid var(--cream-dark); background: var(--cream); font-size: 13px; font-weight: 500; color: var(--text-mid); cursor: pointer; transition: var(--transition); text-align: center; }
   .slot:hover { border-color: var(--teal-mid); background: rgba(94, 97, 230, 0.08); color: var(--teal-deep); }
   .slot.selected { border-color: var(--teal-deep); background: var(--teal-deep); color: var(--white); }
+  .slot.selected-2 { border-color: var(--sage); background: var(--sage); color: var(--white); }
   .slot.taken { opacity: 0.4; pointer-events: none; text-decoration: line-through; }
   .slot-day { font-size: 11px; opacity: 0.75; margin-bottom: 2px; }
   .slot-time { font-size: 14px; font-weight: 600; }
+  .slot-date { font-size: 10px; opacity: 0.7; margin-top: 2px; }
 
-  /* FORM */
+  .pill-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill-option { flex: 1; min-width: 130px; border: 1.5px solid var(--cream-dark); background: var(--cream); border-radius: var(--radius-sm); padding: 12px 14px; cursor: pointer; transition: var(--transition); text-align: center; }
+  .pill-option .po-title { font-size: 14px; font-weight: 600; color: var(--text-mid); }
+  .pill-option .po-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  .pill-option.active { border-color: var(--teal-deep); background: rgba(123,64,223,0.08); }
+  .pill-option.active .po-title { color: var(--teal-deep); }
+
+  .slot-block { border: 1.5px solid var(--cream-dark); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; }
+  .slot-block-label { font-size: 12px; font-weight: 700; color: var(--teal-deep); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+
   .form-section { display: none; }
   .form-section.visible { display: block; animation: fadeIn 0.3s ease; }
   .form-group { margin-bottom: 18px; }
@@ -185,88 +185,38 @@
   .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: var(--shadow-sm); }
   .submit-btn:disabled { opacity: 0.5; pointer-events: none; }
 
-  /* SUCCESS */
   .success-screen { display: none; text-align: center; padding: 48px 32px; }
   .success-screen.visible { display: block; animation: fadeIn 0.4s ease; }
-  .success-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--success), #34d399); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--white); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+  .success-icon { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--success), #34d399); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 30px; color: var(--white); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
   .success-screen h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--text-dark); margin-bottom: 8px; }
   .success-screen p { color: var(--text-light); font-size: 15px; line-height: 1.6; }
 
-  /* ADMIN */
-  #view-admin { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
-  .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
-  .admin-header h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--teal-deep); }
-  .admin-tabs { display: flex; gap: 4px; margin-bottom: 16px; }
-  .admin-tab { padding: 10px 20px; border: none; background: transparent; color: var(--text-light); cursor: pointer; font-size: 14px; font-weight: 600; border-bottom: 2px solid transparent; font-family: 'DM Sans', sans-serif; }
-  .admin-tab.active { color: var(--teal-deep); border-color: var(--teal-deep); }
-  .admin-table-wrap { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 32px; overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; padding: 14px 18px; background: var(--cream); color: var(--text-light); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--cream-dark); white-space: nowrap; }
-  td { padding: 14px 18px; font-size: 14px; color: var(--text-mid); border-bottom: 1px solid var(--cream-dark); }
-  tr:last-child td { border-bottom: none; }
-  tr:hover td { background: var(--cream); }
-  
-  .admin-pill { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
-  .pill-aktif { background: rgba(16, 185, 129, 0.12); color: var(--success); }
-  .pill-sibuk { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
-  .pill-status { padding: 3px 8px; border-radius: 14px; font-size: 11px; font-weight: 600; cursor: pointer; border: none; font-family: 'DM Sans', sans-serif; }
-  .pill-Menunggu { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
-  .pill-Terkonfirmasi { background: rgba(94, 97, 230, 0.12); color: var(--teal-mid); }
-  .pill-Selesai { background: rgba(16, 185, 129, 0.12); color: var(--success); }
-  .pill-Batal { background: rgba(239, 68, 68, 0.1); color: var(--error); }
-  
-  /* ACTION BUTTONS (EDIT & DELETE) */
-  .btn-action { border: none; border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 13px; transition: var(--transition); margin-right: 4px; font-family: 'DM Sans', sans-serif; }
-  .btn-edit { background: rgba(94, 97, 230, 0.1); color: var(--teal-mid); }
-  .btn-edit:hover { background: var(--teal-mid); color: var(--white); }
-  .btn-del { background: rgba(239, 68, 68, 0.1); color: var(--error); }
-  .btn-del:hover { background: var(--error); color: var(--white); }
-
-  .add-form { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); transition: all 0.3s ease; }
-  .add-form.editing { border: 2px solid var(--teal-light); background: #fdfdfd; }
-  .add-form h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--teal-deep); margin-bottom: 20px; }
-
-  /* LOGIN */
-  .login-wrap { min-height: calc(100vh - 68px); display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .login-box { background: var(--white); border-radius: 20px; padding: 40px; box-shadow: var(--shadow-md); width: 100%; max-width: 380px; text-align: center; }
-  .login-box h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--teal-deep); margin-bottom: 6px; }
-  .login-box p { color: var(--text-light); font-size: 14px; margin-bottom: 28px; }
-  .login-err { color: var(--error); font-size: 13px; margin-top: -8px; margin-bottom: 12px; display: none; }
-
-  /* TOAST */
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--text-dark); color: var(--white); padding: 12px 24px; border-radius: 30px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow-md); z-index: 999; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 90vw; text-align: center; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { background: var(--error); }
   .toast.success { background: var(--success); }
 
-  /* LOADING */
   .spinner { width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: var(--white); border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; vertical-align: middle; margin-right: 8px; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .skeleton-card { background: var(--white); border-radius: var(--radius); height: 360px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
   .skeleton-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); animation: shimmer 1.4s infinite; }
   @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-  /* DIVIDER */
   .divider { height: 1px; background: var(--cream-dark); margin: 8px 0 20px; }
 
-  /* FEATURES */
   .features { background: var(--white); }
   .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
   .feat-card { text-align: center; padding: 32px 20px; border-radius: var(--radius); background: var(--cream); transition: var(--transition); }
   .feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
-  .feat-icon { font-size: 36px; margin-bottom: 14px; }
   .feat-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--teal-deep); margin-bottom: 8px; }
   .feat-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
 
-  /* SLOT SUMMARY */
   .slot-summary { background: rgba(72,132,238,0.08); border: 1.5px solid var(--teal-light); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 14px; color: var(--teal-deep); margin-bottom: 20px; display: none; }
   .slot-summary.visible { display: block; }
+  .slot-summary div { margin-bottom: 3px; }
 
-  /* EMPTY STATE */
   .empty-state { text-align: center; padding: 60px 20px; color: var(--text-light); grid-column: 1 / -1; }
-  .empty-state div { font-size: 48px; margin-bottom: 12px; }
 
-  /* RESPONSIVE */
   @media (max-width: 600px) {
     .form-row { grid-template-columns: 1fr; }
     .hero-stats { gap: 24px; }
@@ -276,6 +226,7 @@
     td:nth-child(3), th:nth-child(3) { display: none; }
     .filter-row { flex-direction: column; align-items: stretch; }
     .day-slots { grid-template-columns: 1fr; }
+    .pill-option { min-width: 100%; }
   }
 </style>
 </head>
@@ -284,7 +235,7 @@
 <header>
   <div class="header-inner">
     <div class="logo" onclick="showView('landing')">
-      <div class="logo-icon" style="background:transparent;padding:0;overflow:hidden;"><img src="data:image/png;base64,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" style="width:38px;height:38px;object-fit:contain;" alt="AwareMind"></div>
+      <div class="logo-icon">HM</div>
       <div>
         <div class="logo-text">HealMind</div>
         <div class="logo-sub">AwareMind Indonesia</div>
@@ -302,16 +253,16 @@
 <!-- LANDING -->
 <div class="view active" id="view-landing">
   <div class="hero">
-    <div class="hero-badge">✦ kenali diri mulai dari sini</div>
+    <div class="hero-badge">Kenali Diri Mulai dari Sini</div>
     <h1>Temukan Konselor<br>yang Tepat Untukmu</h1>
     <p>Ruang aman, tanpa penilaian. Mulai perjalanan pulih bersama konselor profesional kami.</p>
-    <button class="hero-cta" onclick="showView('konselor')">Lihat Konselor ✦</button>
-    <button class="hero-cta ghost" onclick="quickBook()">⚡ Booking Slot Tercepat</button>
-    
+    <button class="hero-cta" onclick="showView('konselor')">Lihat Konselor</button>
+    <button class="hero-cta ghost" onclick="quickBook()">Booking Slot Tercepat</button>
+
     <div class="hero-stats">
       <div class="stat"><div class="stat-num" id="stat-konselor">—</div><div class="stat-label">Konselor Aktif</div></div>
       <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Teman Sebaya Terbantu</div></div>
-      <div class="stat"><div class="stat-num">85%</div><div class="stat-label">Kepuasan Teman Sebaya </div></div>
+      <div class="stat"><div class="stat-num">85%</div><div class="stat-label">Kepuasan Teman Sebaya</div></div>
     </div>
   </div>
 
@@ -322,10 +273,10 @@
         <p>Kami hadir untuk memastikan perjalanan kesehatan mentalmu berjalan dengan aman dan nyaman.</p>
       </div>
       <div class="features-grid">
-        <div class="feat-card"><div class="feat-icon">🛡️</div><h3>Aman & Rahasia</h3><p>Semua sesi dijaga kerahasiaannya. Data pribadimu tidak pernah kami bagikan.</p></div>
-        <div class="feat-card"><div class="feat-icon">📅</div><h3>Jadwal Fleksibel</h3><p>Tersedia slot sore dan malam hari, mudah disesuaikan dengan jadwalmu.</p></div>
-        <div class="feat-card"><div class="feat-icon">🎓</div><h3>Konselor Berpengalaman</h3><p>Semua konselor telah melalui pelatihan dan seleksi ketat oleh AwareMind.</p></div>
-        <div class="feat-card"><div class="feat-icon">💚</div><h3>Pendekatan Empatik</h3><p>Tidak ada penilaian. Hanya pendampingan yang hangat dan penuh pengertian.</p></div>
+        <div class="feat-card"><h3>Aman & Rahasia</h3><p>Semua sesi dijaga kerahasiaannya. Data pribadimu tidak pernah kami bagikan.</p></div>
+        <div class="feat-card"><h3>Jadwal Fleksibel</h3><p>Tersedia slot sore dan malam hari, mudah disesuaikan dengan jadwalmu.</p></div>
+        <div class="feat-card"><h3>Konselor Berpengalaman</h3><p>Semua konselor telah melalui pelatihan dan seleksi ketat oleh AwareMind.</p></div>
+        <div class="feat-card"><h3>Pendekatan Empatik</h3><p>Tidak ada penilaian. Hanya pendampingan yang hangat dan penuh pengertian.</p></div>
       </div>
     </div>
   </div>
@@ -341,14 +292,14 @@
 
     <div class="mode-toggle-wrap">
       <div class="mode-toggle">
-        <button class="mode-btn active" id="mode-konselor-btn" onclick="setMode('konselor')">👤 Per Konselor</button>
-        <button class="mode-btn" id="mode-jadwal-btn" onclick="setMode('jadwal')">📅 Per Jadwal</button>
+        <button class="mode-btn active" id="mode-konselor-btn" onclick="setMode('konselor')">Per Konselor</button>
+        <button class="mode-btn" id="mode-jadwal-btn" onclick="setMode('jadwal')">Per Jadwal</button>
       </div>
     </div>
 
     <div class="filter-bar">
       <div class="filter-row">
-        <input class="search-input" id="search-input" type="text" placeholder="🔍  Cari nama atau topik..." oninput="applyFilters()">
+        <input class="search-input" id="search-input" type="text" placeholder="Cari nama atau topik..." oninput="applyFilters()">
         <button class="clear-filter" onclick="resetFilters()">Reset Filter</button>
       </div>
       <div class="filter-row" style="margin-top:14px;">
@@ -361,10 +312,10 @@
         <div class="filter-group">
           <span class="filter-label">Waktu</span>
           <button class="chip" data-time="" onclick="toggleChip(this,'time')">Semua</button>
-          <button class="chip" data-time="pagi" onclick="toggleChip(this,'time')">🌅 Pagi (06–11)</button>
-          <button class="chip" data-time="siang" onclick="toggleChip(this,'time')">☀️ Siang (11–15)</button>
-          <button class="chip" data-time="sore" onclick="toggleChip(this,'time')">🌇 Sore (15–18)</button>
-          <button class="chip" data-time="malam" onclick="toggleChip(this,'time')">🌙 Malam (18–22)</button>
+          <button class="chip" data-time="pagi" onclick="toggleChip(this,'time')">Pagi (06–11)</button>
+          <button class="chip" data-time="siang" onclick="toggleChip(this,'time')">Siang (11–15)</button>
+          <button class="chip" data-time="sore" onclick="toggleChip(this,'time')">Sore (15–18)</button>
+          <button class="chip" data-time="malam" onclick="toggleChip(this,'time')">Malam (18–22)</button>
         </div>
       </div>
       <div class="filter-row" style="margin-top:10px;">
@@ -386,7 +337,7 @@
 <!-- BOOKING MODAL -->
 <div class="overlay" id="booking-overlay">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+    <button class="modal-close" onclick="closeModal()">&times;</button>
     <div class="modal-header">
       <div class="modal-avatar" id="modal-avatar"></div>
       <div class="modal-info">
@@ -397,8 +348,8 @@
     </div>
 
     <div class="success-screen" id="success-screen">
-      <div class="success-icon">✓</div>
-      <h3>Pendaftaran Berhasil!</h3>
+      <div class="success-icon">&#10003;</div>
+      <h3>Pendaftaran Berhasil</h3>
       <p id="success-msg">Notifikasi telah dikirim ke emailmu dan konselor.</p>
       <button class="submit-btn" style="max-width:200px;margin-top:24px;" onclick="closeModal()">Tutup</button>
     </div>
@@ -410,9 +361,45 @@
       </div>
 
       <div class="modal-section">
+        <h4>Jumlah Sesi</h4>
+        <div class="pill-group">
+          <div class="pill-option active" id="sesi-1" onclick="setSesiCount(1)">
+            <div class="po-title">1 Sesi</div>
+            <div class="po-sub">Satu kali pertemuan</div>
+          </div>
+          <div class="pill-option" id="sesi-2" onclick="setSesiCount(2)">
+            <div class="po-title">2 Sesi</div>
+            <div class="po-sub">Dua kali pertemuan berbeda jadwal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Metode Konseling</h4>
+        <div class="pill-group">
+          <div class="pill-option" id="metode-oncam" onclick="setMetode('On-Cam')">
+            <div class="po-title">On-Cam</div>
+            <div class="po-sub">Tatap muka virtual via Google Meet</div>
+          </div>
+          <div class="pill-option" id="metode-offcam" onclick="setMetode('Off-Cam')">
+            <div class="po-title">Off-Cam</div>
+            <div class="po-sub">Voice call via Line atau Telegram</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
         <h4>Pilih Jadwal Konseling</h4>
-        <div class="week-tabs" id="week-tabs"></div>
-        <div class="slots-grid" id="slots-grid"></div>
+        <div class="slot-block" id="slot-block-1">
+          <div class="slot-block-label">Sesi 1</div>
+          <div class="week-tabs" id="week-tabs-1"></div>
+          <div class="slots-grid" id="slots-grid-1"></div>
+        </div>
+        <div class="slot-block" id="slot-block-2" style="display:none;">
+          <div class="slot-block-label">Sesi 2</div>
+          <div class="week-tabs" id="week-tabs-2"></div>
+          <div class="slots-grid" id="slots-grid-2"></div>
+        </div>
       </div>
 
       <div class="divider"></div>
@@ -427,23 +414,18 @@
           overflow: hidden;
           transition: var(--transition);
         ">
-          <!-- Header consent (klik untuk expand/collapse) -->
           <div id="consent-header" onclick="toggleConsent()" style="
             background: linear-gradient(135deg, var(--teal-deep), var(--teal-mid));
             padding: 14px 18px; cursor: pointer;
             display: flex; justify-content: space-between; align-items: center;
           ">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span style="font-size:18px;">📋</span>
-              <div>
-                <div style="font-size:14px;font-weight:700;color:white;">Informed Consent Konsultasi</div>
-                <div style="font-size:11px;color:rgba(255,255,255,0.8);">Wajib dibaca & disetujui sebelum mendaftar</div>
-              </div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:white;">Informed Consent Konsultasi</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.8);">Wajib dibaca dan disetujui sebelum mendaftar</div>
             </div>
-            <span id="consent-chevron" style="color:white;font-size:16px;transition:transform 0.3s;">▼</span>
+            <span id="consent-chevron" style="color:white;font-size:16px;transition:transform 0.3s;">&#9660;</span>
           </div>
 
-          <!-- Isi consent (scrollable) -->
           <div id="consent-content" style="
             max-height: 320px; overflow-y: auto;
             padding: 18px 18px 14px; background: #fffef9;
@@ -451,13 +433,13 @@
             border-bottom: 1px solid var(--cream-dark);
           ">
             <p style="font-style:italic;color:var(--teal-deep);margin-bottom:14px;">
-              halo teman-teman semuanya, Terima kasih atas kepercayaan Saudara dalam memilih Layanan Konsultasi HealMind AwareMind Indonesia.
+              Halo, terima kasih atas kepercayaan Saudara dalam memilih Layanan Konsultasi HealMind AwareMind Indonesia.
             </p>
-            
+            <p style="margin-bottom:14px;">
               Sebelum sesi konsultasi berlangsung, harap membaca Informed Consent berikut ini secara perlahan, memahaminya, kemudian memberikan pernyataan persetujuan sebagai tanda bahwa Saudara sudah mendapat informasi yang lengkap dan menyetujui prosedur serta ketentuan yang berlaku.
             </p>
 
-            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">📌 Prosedur Konsultasi</div>
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">Prosedur Konsultasi</div>
             <ol style="padding-left:18px;margin-bottom:16px;">
               <li style="margin-bottom:5px;">Membaca dan memberi pernyataan persetujuan pada Informed Consent ini.</li>
               <li style="margin-bottom:5px;">Mengisi Form Data Klien.</li>
@@ -466,40 +448,39 @@
               <li style="margin-bottom:5px;">Melakukan sesi lanjutan jika diperlukan berdasarkan arahan dari psikolog/konselor.</li>
             </ol>
 
-            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">📋 Ketentuan Konsultasi</div>
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">Ketentuan Konsultasi</div>
             <ol style="padding-left:18px;margin-bottom:16px;">
+              <li style="margin-bottom:6px;">Kuota maksimal adalah 2 sesi konseling. Apabila kebutuhanmu memerlukan pendampingan lebih lanjut, kamu akan dirujuk ke tenaga profesional.</li>
               <li style="margin-bottom:6px;">Layanan konseling sebaya (peer counseling) ini 100% bebas biaya.</li>
-              <li style="margin-bottom:6px;">Jika terlambat hadir tanpa konfirmasi dan konselor sudah menunggu selama 15 menit, maka di menit ke-16 konselor akan meninggalkan ruangan dan sesi dianggap dibatalkan, dan akan dijadwalkan ulang sesuai kesepakatan bersama.</li>
+              <li style="margin-bottom:6px;">Sesi dapat dilakukan melalui On-Cam (Google Meet) atau Off-Cam (voice call via Line atau Telegram), sesuai pilihanmu.</li>
+              <li style="margin-bottom:6px;">Pendaftaran untuk sesi ditutup paling lambat H-1 pukul 21:00 WIB sebelum jadwal sesi berlangsung.</li>
+              <li style="margin-bottom:6px;">Pembatalan jadwal hanya dapat dilakukan maksimal 6 jam sebelum sesi dimulai, melalui tautan pembatalan yang dikirimkan ke email.</li>
+              <li style="margin-bottom:6px;">Jika terlambat hadir tanpa konfirmasi dan konselor sudah menunggu selama 15 menit, sesi dianggap dibatalkan dan akan dijadwalkan ulang sesuai kesepakatan bersama.</li>
               <li style="margin-bottom:6px;">Tidak diperkenankan melakukan screenshot, screen recording, maupun perekaman selama sesi berlangsung.</li>
-              <li style="margin-bottom:6px;">Saudara diperkenankan melakukan pencatatan secara mandiri karena kami tidak menyediakan dokumen maupun rekaman hasil sesi.</li>
               <li style="margin-bottom:6px;">Layanan ini merupakan ruang bercerita, pendampingan, dan dukungan emosional oleh konselor sebaya, sehingga tidak menggantikan layanan profesional psikolog maupun psikiater.</li>
               <li style="margin-bottom:6px;">Harap berada di tempat yang kondusif: tidak ada orang lain di ruangan, tidak bising, tidak di tempat umum, tidak sedang berkendara, dan tidak di ruangan gelap.</li>
               <li style="margin-bottom:6px;">Apabila ditemukan kondisi yang membutuhkan penanganan lebih lanjut, Saudara akan disarankan untuk mendapatkan bantuan profesional yang lebih sesuai.</li>
             </ol>
 
-            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">🕌 Pendekatan yang Digunakan</div>
-            <p style="margin-bottom:16px;"> 
-             Dalam pelaksanaan sesi, konselor sebaya akan berupaya menjadi pendengar yang baik, memberikan dukungan emosional, membantu Saudara memahami perasaan dan situasi yang sedang dihadapi, serta menemani proses pengembangan diri secara suportif dan tanpa menghakimi.
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">Pendekatan yang Digunakan</div>
+            <p style="margin-bottom:16px;">
+              Dalam pelaksanaan sesi, konselor sebaya akan berupaya menjadi pendengar yang baik, memberikan dukungan emosional, membantu Saudara memahami perasaan dan situasi yang sedang dihadapi, serta menemani proses pengembangan diri secara suportif dan tanpa menghakimi.
             </p>
 
-            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">💡 Manfaat dan Risiko</div>
-            <p style="margin-bottom:16px;">Sesi ini diharapkan dapat membantu Saudara : Memiliki ruang aman untuk bercerita, Menguraikan pikiran dan perasaan, Mendapatkan dukungan emosional, Mengenali diri dan permasalahan dengan lebih baik.
-               </p>
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">Manfaat dan Risiko</div>
+            <p style="margin-bottom:16px;">Sesi ini diharapkan dapat membantu Saudara memiliki ruang aman untuk bercerita, menguraikan pikiran dan perasaan, mendapatkan dukungan emosional, serta mengenali diri dan permasalahan dengan lebih baik.</p>
 
-            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">🔒 Jaminan Kerahasiaan</div>
+            <div style="font-weight:700;color:var(--teal-deep);margin-bottom:8px;font-size:13px;">Jaminan Kerahasiaan</div>
             <p style="margin-bottom:8px;">
               Kerahasiaan dan kenyamanan Saudara akan dijaga oleh konselor sebaya. Seluruh informasi yang disampaikan selama sesi akan dijaga kerahasiaannya sehingga privasi dan identitas Saudara tetap terlindungi.
-
             </p>
           </div>
 
-          <!-- Scroll hint -->
           <div id="consent-scroll-hint" style="
             text-align:center; padding:7px; font-size:11px; color:var(--text-light);
             background:#fffef9; border-bottom:1px solid var(--cream-dark);
-          ">↕ Scroll untuk membaca seluruh dokumen</div>
+          ">Scroll untuk membaca seluruh dokumen</div>
 
-          <!-- Checkbox persetujuan -->
           <div style="padding:14px 18px; background:var(--white);">
             <label style="
               display:flex; align-items:flex-start; gap:12px; cursor:pointer;
@@ -514,7 +495,7 @@
               </span>
             </label>
             <div class="field-error" id="err-consent" style="margin-top:8px;display:none;">
-              ⚠️ Harap baca dan centang persetujuan di atas untuk melanjutkan.
+              Harap baca dan centang persetujuan di atas untuk melanjutkan.
             </div>
           </div>
         </div>
@@ -555,14 +536,68 @@
           </div>
         </div>
 
-        <button class="submit-btn" id="submit-btn" onclick="submitBooking()">Konfirmasi Pendaftaran</button>
-        <p style="font-size:12px;color:var(--text-light);text-align:center;margin-top:10px;">Data kamu aman & terjaga kerahasiaannya 🛡️</p>
+        <button class="submit-btn" id="submit-btn" onclick="submitBooking()" disabled>Konfirmasi Pendaftaran</button>
+        <p style="font-size:12px;color:var(--text-light);text-align:center;margin-top:10px;">Data kamu aman & terjaga kerahasiaannya.</p>
       </div>
 
-      <p id="slot-hint" style="font-size:13px;color:var(--text-light);text-align:center;padding:8px 0;">☝️ Pilih jadwal di atas untuk melanjutkan pendaftaran</p>
+      <p id="slot-hint" style="font-size:13px;color:var(--text-light);text-align:center;padding:8px 0;">Pilih jadwal di atas untuk melanjutkan pendaftaran</p>
     </div>
   </div>
 </div>
+
+<!-- ──────────── DONASI SECTION ──────────── -->
+<section id="donasi" style="background:linear-gradient(135deg,#f0f9ff 0%,#f7f4ef 50%,#f0fdf4 100%);padding:64px 24px;">
+  <div style="max-width:680px;margin:0 auto;text-align:center;">
+
+    <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--teal-deep),var(--sage));border-radius:20px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;color:white;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;box-shadow:0 8px 24px rgba(123,64,223,0.2);">
+      AM
+    </div>
+
+    <div style="display:inline-block;background:rgba(94,97,230,0.1);border:1px solid rgba(94,97,230,0.2);color:var(--teal-mid);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px;">
+      Tumbuh Bersama
+    </div>
+
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,36px);color:var(--teal-deep);margin:0 0 16px;line-height:1.3;">
+      Setiap Kebaikan Kecil<br>Menciptakan Ruang yang Lebih Besar
+    </h2>
+
+    <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin:0 auto 12px;max-width:560px;">
+      HealMind hadir sebagai ruang aman sepenuhnya gratis untuk siapapun yang membutuhkan
+      teman berbicara. Kami percaya bahwa kesehatan mental bukan kemewahan.
+    </p>
+    <p style="font-size:15px;color:var(--text-light);line-height:1.8;margin:0 auto 32px;max-width:520px;font-style:italic;">
+      Jika kamu merasa terbantu, atau sekadar ingin ikut menjaga nyala ruang ini,
+      dukungan kecilmu berarti sangat besar bagi teman-teman yang akan datang setelah kamu.
+    </p>
+
+    <a href="https://saweria.co/awaremind"
+       target="_blank" rel="noopener"
+       id="donasi-btn"
+       style="display:inline-flex;align-items:center;gap:10px;
+              background:linear-gradient(135deg,var(--teal-deep),var(--teal-mid));
+              color:white;text-decoration:none;
+              padding:15px 36px;border-radius:50px;
+              font-size:16px;font-weight:600;font-family:'DM Sans',sans-serif;
+              box-shadow:0 8px 28px rgba(94,97,230,0.28);
+              transition:all 0.3s cubic-bezier(0.4,0,0.2,1);"
+       onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 36px rgba(94,97,230,0.35)'"
+       onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 28px rgba(94,97,230,0.28)'">
+      <span>Dukung AwareMind</span>
+    </a>
+
+    <p style="font-size:12px;color:var(--text-light);margin-top:16px;opacity:0.75;">
+      Tidak ada kewajiban. Tidak ada ekspektasi. Hanya rasa terima kasih yang tulus.
+    </p>
+
+    <div style="display:flex;align-items:center;gap:14px;margin-top:40px;max-width:400px;margin-left:auto;margin-right:auto;">
+      <div style="flex:1;height:1px;background:linear-gradient(to right,transparent,var(--cream-dark));"></div>
+      <span style="font-size:13px;color:var(--text-light);white-space:nowrap;">Bersama kita bisa hadir untuk lebih banyak jiwa</span>
+      <div style="flex:1;height:1px;background:linear-gradient(to left,transparent,var(--cream-dark));"></div>
+    </div>
+
+  </div>
+</section>
+<!-- ──────────── END DONASI ──────────── -->
 
 <script>
 // ═══════════════════════════════════════════════════════════════════════════
@@ -570,10 +605,12 @@
 // ═══════════════════════════════════════════════════════════════════════════
 let konselorData = [];
 let selectedKonselor = null;
-let selectedSlot = null;             
+let sesiCount = 1;                    // 1 atau 2
+let selectedSlots = [null, null];     // slot sesi 1 dan sesi 2
+let selectedMetode = null;            // 'On-Cam' | 'Off-Cam'
 let adminToken = null;
-let viewMode = 'konselor';           
-let modalWeekFilter = 0;             
+let viewMode = 'konselor';
+let modalWeekFilter = [0, 0];         // per blok sesi
 let editingKonselorId = null;
 
 const filters = { search: '', topik: '', time: '', day: '' };
@@ -585,9 +622,7 @@ const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep'
 // CONFIG — Ganti dengan URL Google Apps Script kamu setelah deploy
 // ═══════════════════════════════════════════════════════════════
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygao8NIG0fBhWaEEO6poM-Ry2lBQTQ634mWeY-DjyzbT9GBBoAJReoxia7rMfv4v4y/exec';
-// Contoh: 'https://script.google.com/macros/s/AKfycby.../exec'
 
-// Fetch-based API caller (works from GitHub Pages)
 async function gasCall(fn, ...args) {
   if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL')) {
     throw new Error('SCRIPT_URL belum diisi! Buka index.html dan isi SCRIPT_URL dengan URL Apps Script kamu.');
@@ -595,15 +630,12 @@ async function gasCall(fn, ...args) {
   try {
     let res;
     if (fn === 'getAllKonselorPublic') {
-      // GET request — tidak butuh preflight
       res = await fetch(SCRIPT_URL + '?action=getAllKonselorPublic', { redirect: 'follow' });
     } else {
-      // POST request dengan body text/plain — tidak butuh preflight CORS
       res = await fetch(SCRIPT_URL, {
         method: 'POST',
         redirect: 'follow',
         body: JSON.stringify({ action: fn, args: args })
-        // PENTING: Jangan set Content-Type agar tidak trigger CORS preflight
       });
     }
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -614,6 +646,23 @@ async function gasCall(fn, ...args) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
+// FORMAT TANGGAL dd/mm/yy
+// ═══════════════════════════════════════════════════════════════════════════
+function formatShortDate(isoOrDate) {
+  const d = (isoOrDate instanceof Date) ? isoOrDate : new Date(isoOrDate);
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yy = String(d.getFullYear()).slice(-2);
+  return `${dd}/${mm}/${yy}`;
+}
+function formatShortTime(isoOrDate) {
+  const d = (isoOrDate instanceof Date) ? isoOrDate : new Date(isoOrDate);
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mi = String(d.getMinutes()).padStart(2, '0');
+  return `${hh}:${mi}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
 // ROUTING
 // ═══════════════════════════════════════════════════════════════════════════
 function showView(view) {
@@ -621,11 +670,6 @@ function showView(view) {
   const el = document.getElementById('view-' + view);
   if (el) { el.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   if (view === 'konselor') renderCurrentMode();
-  if (view === 'admin') {
-    if (!adminToken) { showView('admin-login'); return; }
-    setAdminTab('konselor');
-  }
-  if (view === 'admin-login') document.getElementById('admin-pw').value = '';
 }
 
 function getInitials(name) {
@@ -672,11 +716,11 @@ async function loadKonselor() {
     const data = await gasCall('getAllKonselorPublic');
     konselorData = Array.isArray(data) ? data : [];
     const statEl = document.getElementById('stat-konselor');
-    if(statEl) statEl.textContent = konselorData.filter(k => k.status === 'aktif').length + '+';
+    if (statEl) statEl.textContent = konselorData.filter(k => k.status === 'aktif').length + '+';
     populateTopikChips();
     renderCurrentMode();
   } catch (err) {
-    grid.innerHTML = '<div class="empty-state"><div>⚠️</div><p>Gagal memuat data. <button class="card-btn" style="max-width:140px;margin-top:12px;" onclick="loadKonselor()">Coba lagi</button></p></div>';
+    grid.innerHTML = '<div class="empty-state"><p>Gagal memuat data. <button class="card-btn" style="max-width:140px;margin-top:12px;" onclick="loadKonselor()">Coba lagi</button></p></div>';
   }
 }
 
@@ -722,7 +766,7 @@ function setMode(mode) {
 function renderCurrentMode() { if (viewMode === 'konselor') renderKonselorGrid(); else renderJadwalTimeline(); }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// RENDERS
+// RENDERS - LIST
 // ═══════════════════════════════════════════════════════════════════════════
 function renderKonselorGrid() {
   const grid = document.getElementById('konselor-grid');
@@ -732,7 +776,7 @@ function renderKonselorGrid() {
     return !filters.time && !filters.day ? true : k.slots.some(s => !s.taken && passesFilters(k, s));
   });
 
-  if (!filtered.length) { grid.innerHTML = '<div class="empty-state"><div>🔍</div><p>Tidak ada konselor dengan filter ini.</p><button class="card-btn" style="max-width:140px;margin:14px auto 0;" onclick="resetFilters()">Reset Filter</button></div>'; return; }
+  if (!filtered.length) { grid.innerHTML = '<div class="empty-state"><p>Tidak ada konselor dengan filter ini.</p><button class="card-btn" style="max-width:140px;margin:14px auto 0;" onclick="resetFilters()">Reset Filter</button></div>'; return; }
 
   grid.innerHTML = filtered.map(k => {
     const next = k.slots.find(s => !s.taken && passesFilters(k, s));
@@ -742,19 +786,19 @@ function renderKonselorGrid() {
         <div class="card-photo" onclick="openModal('${escAttr(k.id)}')">
           ${k.foto ? `<img src="${escAttr(k.foto)}" onerror="this.remove()">` : ''}
           <div class="card-photo-initials">${escHtml(getInitials(k.nama))}</div>
-          <div class="card-status ${k.status === 'aktif' ? 'status-aktif' : 'status-sibuk'}">${k.status === 'aktif' ? '● Aktif' : '● Sibuk'}</div>
+          <div class="card-status ${k.status === 'aktif' ? 'status-aktif' : 'status-sibuk'}">${k.status === 'aktif' ? 'Aktif' : 'Sibuk'}</div>
         </div>
         <div class="card-body">
           <div class="card-name">${escHtml(k.nama)}</div>
           <div class="card-title">${escHtml(k.title)}</div>
           <div class="card-tags">${k.spesialis.slice(0,3).map(s => `<span class="tag">${escHtml(s)}</span>`).join('')}</div>
           ${next
-            ? `<div class="next-slot-badge">⚡ Tercepat: ${escHtml(next.label)} <span style="opacity:.65;font-weight:500;">(${totalAvail} slot)</span></div>`
-            : `<div class="next-slot-badge empty">⊘ Tidak ada slot tersedia</div>`
+            ? `<div class="next-slot-badge">Tercepat: ${escHtml(formatShortDate(next.iso))} ${escHtml(formatShortTime(next.iso))} <span style="opacity:.65;font-weight:500;">(${totalAvail} slot)</span></div>`
+            : `<div class="next-slot-badge empty">Tidak ada slot tersedia</div>`
           }
           <div class="card-actions">
             <button class="card-btn secondary" onclick="openModal('${escAttr(k.id)}')">Lihat Profil</button>
-            <button class="card-btn" onclick='quickBookKonselor(${JSON.stringify(String(k.id))})' ${!next ? 'disabled' : ''}>Booking ⚡</button>
+            <button class="card-btn" onclick='quickBookKonselor(${JSON.stringify(String(k.id))})' ${!next ? 'disabled' : ''}>Booking</button>
           </div>
         </div>
       </div>
@@ -774,7 +818,7 @@ function renderJadwalTimeline() {
     });
   });
 
-  if (!allSlots.length) { wrap.innerHTML = '<div class="empty-state"><div>📅</div><p>Belum ada slot tersedia.</p><button class="card-btn" style="max-width:140px;margin:14px auto 0;" onclick="resetFilters()">Reset Filter</button></div>'; return; }
+  if (!allSlots.length) { wrap.innerHTML = '<div class="empty-state"><p>Belum ada slot tersedia.</p><button class="card-btn" style="max-width:140px;margin:14px auto 0;" onclick="resetFilters()">Reset Filter</button></div>'; return; }
 
   const byDay = {};
   allSlots.forEach(s => { const dateKey = s.iso.slice(0, 10); (byDay[dateKey] = byDay[dateKey] || []).push(s); });
@@ -783,14 +827,14 @@ function renderJadwalTimeline() {
   wrap.innerHTML = sortedDays.map(dateKey => {
     const slots = byDay[dateKey].sort((a, b) => a.iso.localeCompare(b.iso));
     const d = new Date(dateKey + 'T00:00:00');
-    const dateLabel = DAYS_SHORT[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_ID[d.getMonth()] + ' ' + d.getFullYear();
+    const dateLabel = DAYS_SHORT[d.getDay()] + ', ' + formatShortDate(d);
     return `
       <div class="day-group">
         <div class="day-header"><h3>${escHtml(dateLabel)}</h3><span>${slots.length} slot</span></div>
         <div class="day-slots">
           ${slots.map(s => `
             <div class="timeline-slot" onclick='openModalWithSlot(${JSON.stringify(String(s.konselor.id))}, ${JSON.stringify(s.iso)})'>
-              <div class="ts-time">⏰ ${escHtml(s.label.split('•')[1] || '').trim()}</div>
+              <div class="ts-time">${escHtml(formatShortTime(s.iso))}</div>
               <div class="ts-konselor">${escHtml(s.konselor.nama)}</div>
               <div class="ts-spec">${escHtml(s.konselor.spesialis.slice(0,2).join(' · '))}</div>
             </div>
@@ -807,7 +851,11 @@ function renderJadwalTimeline() {
 function openModal(id) {
   const k = konselorData.find(x => String(x.id) === String(id));
   if (!k) return;
-  selectedKonselor = k; selectedSlot = null; modalWeekFilter = 0;
+  selectedKonselor = k;
+  selectedSlots = [null, null];
+  selectedMetode = null;
+  sesiCount = 1;
+  modalWeekFilter = [0, 0];
 
   const avatar = document.getElementById('modal-avatar');
   avatar.innerHTML = k.foto
@@ -819,7 +867,14 @@ function openModal(id) {
   document.getElementById('modal-tags').innerHTML = k.spesialis.map(s => `<span class="tag">${escHtml(s)}</span>`).join('');
   document.getElementById('modal-bio').textContent = k.bio || 'Belum ada bio.';
 
-  renderModalSlots();
+  document.getElementById('sesi-1').classList.add('active');
+  document.getElementById('sesi-2').classList.remove('active');
+  document.getElementById('slot-block-2').style.display = 'none';
+  document.getElementById('metode-oncam').classList.remove('active');
+  document.getElementById('metode-offcam').classList.remove('active');
+
+  renderModalSlots(1);
+  renderModalSlots(2);
 
   document.getElementById('booking-form-section').classList.remove('visible');
   document.getElementById('slot-hint').style.display = 'block';
@@ -827,9 +882,14 @@ function openModal(id) {
   document.getElementById('success-screen').classList.remove('visible');
   document.getElementById('modal-body').style.display = '';
 
-  ['f-nama','f-usia','f-wa','f-email','f-keluhan','f-gender','f-durasi','f-topik','f-cerita'].forEach(id => { const el = document.getElementById(id); if (el) { el.value = el.tagName==='SELECT'?'':el.value; el.value=''; el.classList.remove('invalid'); } }); const cc=document.getElementById('cerita-count'); if(cc) cc.textContent='0 karakter';
+  ['f-nama','f-usia','f-wa','f-email','f-keluhan','f-gender','f-durasi','f-topik','f-cerita'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const consentBox = document.getElementById('f-consent');
+  if (consentBox) consentBox.checked = false;
+  onConsentChange();
+  const cc = document.getElementById('cerita-count'); if (cc) cc.textContent = '0 karakter';
   document.querySelectorAll('.field-error').forEach(e => e.classList.remove('visible'));
-  document.getElementById('submit-btn').disabled = false;
+  document.querySelectorAll('input, select, textarea').forEach(e => e.classList.remove('invalid'));
+  updateSubmitState();
   document.getElementById('submit-btn').innerHTML = 'Konfirmasi Pendaftaran';
 
   document.getElementById('booking-overlay').classList.add('open');
@@ -843,18 +903,36 @@ function openModalWithSlot(id, iso) {
     if (target) {
       const now = new Date(); now.setHours(0,0,0,0);
       const diffDays = Math.floor((new Date(iso) - now) / 86400000);
-      modalWeekFilter = Math.min(3, Math.floor(diffDays / 7));
-      renderModalSlots();
+      modalWeekFilter[0] = Math.min(3, Math.floor(diffDays / 7));
+      renderModalSlots(1);
       setTimeout(() => {
-        document.querySelectorAll('.slot[data-iso]').forEach(s => {
-          if (s.getAttribute('data-iso') === iso) selectSlot(s, target);
+        document.querySelectorAll('#slots-grid-1 .slot[data-iso]').forEach(s => {
+          if (s.getAttribute('data-iso') === iso) selectSlot(1, s, target);
         });
       }, 80);
     }
   }, 50);
 }
 
-function renderModalSlots() {
+function setSesiCount(n) {
+  sesiCount = n;
+  document.getElementById('sesi-1').classList.toggle('active', n === 1);
+  document.getElementById('sesi-2').classList.toggle('active', n === 2);
+  document.getElementById('slot-block-2').style.display = (n === 2) ? '' : 'none';
+  if (n === 1) selectedSlots[1] = null;
+  updateSlotSummary();
+  updateSubmitState();
+}
+
+function setMetode(m) {
+  selectedMetode = m;
+  document.getElementById('metode-oncam').classList.toggle('active', m === 'On-Cam');
+  document.getElementById('metode-offcam').classList.toggle('active', m === 'Off-Cam');
+  updateSlotSummary();
+  updateSubmitState();
+}
+
+function renderModalSlots(sesiIdx) {
   const k = selectedKonselor;
   const now = new Date(); now.setHours(0,0,0,0);
   const buckets = [[], [], [], []];
@@ -864,47 +942,83 @@ function renderModalSlots() {
     if (idx >= 0) buckets[idx].push(s);
   });
 
-  const tabsHtml = buckets.map((b, i) => {
-    const labels = ['Minggu Ini', 'Minggu Depan', '2 Minggu Lagi', '3 Minggu Lagi'];
-    return `<button class="week-tab ${i === modalWeekFilter ? 'active' : ''}" onclick="setModalWeek(${i})">${labels[i]} (${b.filter(s => !s.taken).length})</button>`;
-  }).join('');
-  document.getElementById('week-tabs').innerHTML = tabsHtml;
+  const wIdx = modalWeekFilter[sesiIdx - 1];
+  const labels = ['Minggu Ini', 'Minggu Depan', '2 Minggu Lagi', '3 Minggu Lagi'];
+  const tabsHtml = buckets.map((b, i) =>
+    `<button class="week-tab ${i === wIdx ? 'active' : ''}" onclick="setModalWeek(${sesiIdx}, ${i})">${labels[i]} (${b.filter(s => !s.taken).length})</button>`
+  ).join('');
+  document.getElementById('week-tabs-' + sesiIdx).innerHTML = tabsHtml;
 
-  const visible = buckets[modalWeekFilter];
-  const grid = document.getElementById('slots-grid');
+  const visible = buckets[wIdx];
+  const grid = document.getElementById('slots-grid-' + sesiIdx);
   if (!visible.length) { grid.innerHTML = '<p style="font-size:13px;color:var(--text-light);grid-column:1/-1;text-align:center;padding:20px;">Tidak ada slot di periode ini.</p>'; return; }
-  
+
+  const otherSesiIso = selectedSlots[sesiIdx === 1 ? 1 : 0] ? selectedSlots[sesiIdx === 1 ? 1 : 0].iso : null;
+
   grid.innerHTML = visible.map(s => {
-    const parts = s.label.split('•');
+    const disabledByOther = otherSesiIso && otherSesiIso === s.iso;
+    const isTaken = s.taken || disabledByOther;
     return `
-      <div class="slot ${s.taken ? 'taken' : ''}" data-iso="${escAttr(s.iso)}" onclick='${s.taken ? "" : `selectSlot(this, ${JSON.stringify(s)})`}'>
-        <div class="slot-day">${escHtml(parts[0].trim())}</div>
-        <div class="slot-time">${escHtml((parts[1] || '').trim())}</div>
+      <div class="slot ${isTaken ? 'taken' : ''}" data-iso="${escAttr(s.iso)}" onclick='${isTaken ? "" : `selectSlot(${sesiIdx}, this, ${JSON.stringify(s)})`}'>
+        <div class="slot-day">${escHtml(DAYS_SHORT[new Date(s.iso).getDay()])}</div>
+        <div class="slot-time">${escHtml(formatShortTime(s.iso))}</div>
+        <div class="slot-date">${escHtml(formatShortDate(s.iso))}</div>
       </div>
     `;
   }).join('');
+
+  document.querySelectorAll('#slots-grid-' + sesiIdx + ' .slot').forEach(el => {
+    const iso = el.getAttribute('data-iso');
+    const sel = selectedSlots[sesiIdx - 1];
+    if (sel && sel.iso === iso) el.classList.add(sesiIdx === 1 ? 'selected' : 'selected-2');
+  });
 }
 
-function setModalWeek(i) { modalWeekFilter = i; renderModalSlots(); }
+function setModalWeek(sesiIdx, i) { modalWeekFilter[sesiIdx - 1] = i; renderModalSlots(sesiIdx); }
 
-function selectSlot(el, slot) {
-  document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
-  el.classList.add('selected');
-  selectedSlot = slot;
+function selectSlot(sesiIdx, el, slot) {
+  document.querySelectorAll('#slots-grid-' + sesiIdx + ' .slot').forEach(s => s.classList.remove('selected', 'selected-2'));
+  el.classList.add(sesiIdx === 1 ? 'selected' : 'selected-2');
+  selectedSlots[sesiIdx - 1] = slot;
+
+  renderModalSlots(1);
+  renderModalSlots(2);
+
+  updateSlotSummary();
+  updateSubmitState();
+
+  if (isBookingReadyToShowForm()) {
+    document.getElementById('booking-form-section').classList.add('visible');
+    document.getElementById('slot-hint').style.display = 'none';
+    setTimeout(() => document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+  }
+}
+
+function isBookingReadyToShowForm() {
+  if (sesiCount === 1) return !!selectedSlots[0];
+  return !!selectedSlots[0] && !!selectedSlots[1];
+}
+
+function updateSlotSummary() {
   const summary = document.getElementById('slot-summary');
-  summary.textContent = `📅  Jadwal dipilih: ${slot.label} bersama ${selectedKonselor.nama}`;
+  if (!selectedKonselor) return;
+  let lines = [];
+  if (selectedSlots[0]) lines.push(`Sesi 1: ${formatShortDate(selectedSlots[0].iso)} pukul ${formatShortTime(selectedSlots[0].iso)} bersama ${selectedKonselor.nama}`);
+  if (sesiCount === 2 && selectedSlots[1]) lines.push(`Sesi 2: ${formatShortDate(selectedSlots[1].iso)} pukul ${formatShortTime(selectedSlots[1].iso)} bersama ${selectedKonselor.nama}`);
+  if (selectedMetode) lines.push(`Metode: ${selectedMetode}`);
+
+  if (!lines.length) { summary.classList.remove('visible'); return; }
+  summary.innerHTML = lines.map(l => `<div>${escHtml(l)}</div>`).join('');
   summary.classList.add('visible');
-  document.getElementById('booking-form-section').classList.add('visible');
-  document.getElementById('slot-hint').style.display = 'none';
-  setTimeout(() => document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
 }
 
 function closeModal() {
-  // Reset consent
   const cb = document.getElementById('f-consent');
   if (cb) { cb.checked = false; onConsentChange(); }
-  const err = document.getElementById('err-consent');
-  if (err) err.style.display = 'none'; document.getElementById('booking-overlay').classList.remove('open'); document.body.style.overflow = ''; selectedKonselor = null; selectedSlot = null; }
+  document.getElementById('booking-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  selectedKonselor = null; selectedSlots = [null, null]; selectedMetode = null;
+}
 
 function validateField(id, isValid) {
   const el = document.getElementById(id);
@@ -912,6 +1026,15 @@ function validateField(id, isValid) {
   el.classList.toggle('invalid', !isValid);
   if (errEl) errEl.classList.toggle('visible', !isValid);
   return isValid;
+}
+
+function updateSubmitState() {
+  const btn = document.getElementById('submit-btn');
+  const consent = document.getElementById('f-consent');
+  const slotsOk = isBookingReadyToShowForm();
+  const metodeOk = !!selectedMetode;
+  const consentOk = consent && consent.checked;
+  btn.disabled = !(slotsOk && metodeOk && consentOk);
 }
 
 async function submitBooking() {
@@ -925,12 +1048,11 @@ async function submitBooking() {
   const topik = document.getElementById('f-topik').value.trim();
   const cerita = document.getElementById('f-cerita').value.trim();
 
-  // Validasi informed consent
   const consent = document.getElementById('f-consent').checked;
   if (!consent) {
     document.getElementById('err-consent').style.display = 'block';
     document.getElementById('informed-consent-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    showToast('⚠️ Harap baca dan setujui Informed Consent terlebih dahulu.', 'error');
+    showToast('Harap baca dan setujui Informed Consent terlebih dahulu.', 'error');
     return;
   }
   document.getElementById('err-consent').style.display = 'none';
@@ -946,17 +1068,22 @@ async function submitBooking() {
   ok &= validateField('f-topik', topik.length >= 5);
   ok &= validateField('f-cerita', cerita.length >= 20);
 
-  if (!ok) { showToast('⚠️ Periksa kembali isian form.', 'error'); return; }
-  if (!selectedSlot) { showToast('⚠️ Pilih jadwal terlebih dahulu.', 'error'); return; }
+  if (!ok) { showToast('Periksa kembali isian form.', 'error'); return; }
+  if (!isBookingReadyToShowForm()) { showToast('Pilih jadwal terlebih dahulu.', 'error'); return; }
+  if (!selectedMetode) { showToast('Pilih metode konseling terlebih dahulu.', 'error'); return; }
 
   const btn = document.getElementById('submit-btn');
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Mengirim...';
+
+  const jadwalList = selectedSlots.filter(Boolean).map(s => ({ label: `${formatShortDate(s.iso)} ${formatShortTime(s.iso)}`, iso: s.iso }));
 
   const payload = {
     namaKlien: nama, usiaKlien: usia, waKlien: wa, emailKlien: email, keluhanKlien: keluhan,
     jenisKelamin: gender, durasiMasalah: durasi, topikSpesifik: topik, ceritaMasalah: cerita,
     namaKonselor: selectedKonselor.nama, emailKonselor: selectedKonselor.email,
-    jadwal: selectedSlot.label, jadwalISO: selectedSlot.iso
+    jumlahSesi: sesiCount, metodeKonseling: selectedMetode,
+    jadwal: jadwalList.map(j => j.label).join(' & '),
+    jadwalDetail: jadwalList
   };
 
   try {
@@ -966,12 +1093,13 @@ async function submitBooking() {
     document.getElementById('modal-body').style.display = 'none';
     document.getElementById('success-screen').classList.add('visible');
     document.getElementById('success-msg').innerHTML =
-      `Sesi kamu dengan <strong>${escHtml(selectedKonselor.nama)}</strong> pada <strong>${escHtml(selectedSlot.label)}</strong> sudah terdaftar.<br><br>No. Booking: <strong>${escHtml(res.bookingId || '-')}</strong><br>Cek emailmu untuk konfirmasi lengkap.`;
+      `Sesi kamu dengan <strong>${escHtml(selectedKonselor.nama)}</strong> pada <strong>${escHtml(jadwalList.map(j=>j.label).join(' & '))}</strong> (${escHtml(selectedMetode)}) sudah terdaftar.<br><br>No. Booking: <strong>${escHtml(res.bookingId || '-')}</strong><br>Cek emailmu untuk konfirmasi lengkap.`;
 
     setTimeout(loadKonselor, 500);
   } catch (err) {
-    showToast('❌ ' + (err.message || err), 'error');
+    showToast(String(err.message || err), 'error');
     btn.disabled = false; btn.textContent = 'Konfirmasi Pendaftaran';
+    updateSubmitState();
   }
 }
 
@@ -997,131 +1125,6 @@ function quickBookKonselor(id) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// ADMIN
-// ═══════════════════════════════════════════════════════════════════════════
-async function doLogin() {
-  const pw = document.getElementById('admin-pw').value;
-  const btn = document.getElementById('login-btn');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Memverifikasi...';
-  try {
-    const res = await gasCall('verifyAdminPassword', pw);
-    if (res && res.success) { adminToken = res.token; document.getElementById('login-err').style.display = 'none'; showView('admin'); }
-    else document.getElementById('login-err').style.display = 'block';
-  } catch (e) { document.getElementById('login-err').style.display = 'block'; }
-  btn.disabled = false; btn.innerHTML = 'Masuk ke Admin Panel';
-}
-function doLogout() { adminToken = null; showView('landing'); }
-function setAdminTab(tab) {
-  document.getElementById('tab-konselor-btn').classList.toggle('active', tab === 'konselor');
-  document.getElementById('tab-bookings-btn').classList.toggle('active', tab === 'bookings');
-  document.getElementById('admin-tab-konselor').style.display = (tab === 'konselor') ? '' : 'none';
-  document.getElementById('admin-tab-bookings').style.display = (tab === 'bookings') ? '' : 'none';
-  if (tab === 'konselor') renderAdminKonselor();
-  if (tab === 'bookings') loadAdminBookings();
-}
-
-function renderAdminKonselor() {
-  const tbody = document.getElementById('admin-konselor-tbody');
-  if (!konselorData.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-light);">Belum ada konselor.</td></tr>'; return; }
-  tbody.innerHTML = konselorData.map(k => `
-    <tr>
-      <td><strong>${escHtml(k.nama)}</strong></td>
-      <td>${escHtml(k.spesialis.join(', '))}</td>
-      <td>${escHtml(k.email)}</td>
-      <td><button class="admin-pill ${k.status === 'aktif' ? 'pill-aktif' : 'pill-sibuk'}" onclick="toggleStatus('${escAttr(k.id)}')">${k.status === 'aktif' ? '● Aktif' : '● Sibuk'}</button></td>
-      <td>
-        <button class="btn-action btn-edit" onclick="editKonselor('${escAttr(k.id)}')">✏️</button>
-        <button class="btn-action btn-del" onclick="deleteKonselor('${escAttr(k.id)}')">🗑</button>
-      </td>
-    </tr>
-  `).join('');
-}
-
-function editKonselor(id) {
-  const k = konselorData.find(x => String(x.id) === String(id));
-  if (!k) return;
-  editingKonselorId = k.id;
-  document.getElementById('new-nama').value = k.nama; document.getElementById('new-email').value = k.email;
-  document.getElementById('new-title').value = k.title; document.getElementById('new-foto').value = k.foto;
-  document.getElementById('new-spesialis').value = k.spesialis.join(', '); document.getElementById('new-bio').value = k.bio;
-  document.getElementById('new-slots').value = k.slotsRaw || '';
-
-  const formBox = document.getElementById('admin-konselor-form');
-  formBox.classList.add('editing');
-  document.getElementById('form-title').innerHTML = '✏️ Edit Konselor';
-  document.getElementById('save-konselor-btn').innerHTML = 'Simpan Perubahan';
-  document.getElementById('cancel-edit-btn').style.display = 'block';
-  formBox.scrollIntoView({ behavior: 'smooth', block: 'end' });
-}
-
-function cancelEdit() {
-  editingKonselorId = null;
-  ['new-nama','new-email','new-title','new-foto','new-spesialis','new-bio','new-slots'].forEach(id => document.getElementById(id).value = '');
-  const formBox = document.getElementById('admin-konselor-form');
-  formBox.classList.remove('editing');
-  document.getElementById('form-title').innerHTML = '➕ Tambah Konselor Baru';
-  document.getElementById('save-konselor-btn').innerHTML = 'Tambah Konselor';
-  document.getElementById('cancel-edit-btn').style.display = 'none';
-}
-
-async function saveKonselor() {
-  const nama = document.getElementById('new-nama').value.trim();
-  const email = document.getElementById('new-email').value.trim();
-  const spesialis = document.getElementById('new-spesialis').value.trim();
-  const slotsRaw = document.getElementById('new-slots').value.trim();
-
-  if (!nama || !email || !spesialis) { showToast('⚠️ Nama, Email, dan Spesialisasi wajib diisi', 'error'); return; }
-
-  const btn = document.getElementById('save-konselor-btn');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Menyimpan...';
-
-  const payload = {
-    nama, email, title: document.getElementById('new-title').value.trim() || 'Konselor',
-    foto: document.getElementById('new-foto').value.trim(), spesialis: spesialis.split(',').map(s => s.trim()).filter(Boolean),
-    bio: document.getElementById('new-bio').value.trim() || '-', slots: slotsRaw ? slotsRaw.split(';').map(s => s.trim()).filter(Boolean) : [],
-    status: 'aktif'
-  };
-
-  let res;
-  if (editingKonselorId) { payload.id = editingKonselorId; res = await gasCall('updateKonselorApi', adminToken, payload); }
-  else { payload.id = 'KS-' + Date.now(); res = await gasCall('addKonselorApi', adminToken, payload); }
-
-  if (res && res.success) {
-    showToast('✅ ' + (editingKonselorId ? 'Perubahan disimpan!' : 'Konselor ditambahkan!'), 'success');
-    cancelEdit(); await loadKonselor(); renderAdminKonselor();
-  } else showToast('❌ ' + (res && res.error || 'Gagal menyimpan'), 'error');
-  btn.disabled = false; btn.innerHTML = editingKonselorId ? 'Simpan Perubahan' : 'Tambah Konselor';
-}
-
-async function toggleStatus(id) {
-  const k = konselorData.find(x => String(x.id) === String(id)); if (!k) return;
-  const newStatus = k.status === 'aktif' ? 'sibuk' : 'aktif';
-  const res = await gasCall('updateKonselorStatusApi', adminToken, k.id, newStatus);
-  if (res && res.success) { k.status = newStatus; renderAdminKonselor(); showToast(`✅ Status ${k.nama} → ${newStatus}`, 'success'); }
-}
-
-async function deleteKonselor(id) {
-  if (!confirm('Hapus konselor ini?')) return;
-  const res = await gasCall('deleteKonselorApi', adminToken, id);
-  if (res && res.success) { konselorData = konselorData.filter(x => String(x.id) !== String(id)); renderAdminKonselor(); showToast('🗑 Konselor dihapus', 'success'); }
-}
-
-async function loadAdminBookings() {
-  const tbody = document.getElementById('admin-bookings-tbody'); tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Memuat...</td></tr>';
-  const res = await gasCall('listBookingsApi', adminToken, 50);
-  if (res && res.success) {
-    if (!res.data.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada booking.</td></tr>'; return; }
-    tbody.innerHTML = res.data.map(b => {
-      const sKey = (b.status || 'Menunggu').split(' ')[0];
-      return `<tr><td style="font-size:12px;">${escHtml(b.id)}</td><td><strong>${escHtml(b.namaKlien)}</strong><br><span style="font-size:12px;">${escHtml(b.email||'')}</span></td><td>${escHtml(b.namaKonselor)}</td><td>${escHtml(b.jadwal)}</td>
-      <td><select class="pill-status pill-${sKey}" onchange="changeBookingStatus('${escAttr(b.id)}', this.value)" style="border:none;">
-      ${['Menunggu Konfirmasi','Terkonfirmasi','Selesai','Batal'].map(s => `<option ${s === b.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`;
-    }).join('');
-  }
-}
-async function changeBookingStatus(id, newStatus) { await gasCall('updateBookingStatusApi', adminToken, id, newStatus); showToast('✅ Status di-update', 'success'); }
-
-// ═══════════════════════════════════════════════════════════════════════════
 // UTILS
 // ═══════════════════════════════════════════════════════════════════════════
 let toastTimer;
@@ -1132,8 +1135,6 @@ function showToast(msg, type) {
 function escHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function escAttr(s) { return escHtml(s).replace(/`/g, '&#96;'); }
 
-
-// ── INFORMED CONSENT HELPERS ──────────────────────────────────────────
 function toggleConsent() {
   const content = document.getElementById('consent-content');
   const chevron = document.getElementById('consent-chevron');
@@ -1149,12 +1150,16 @@ function toggleConsent() {
   }
 }
 function onConsentChange() {
-  const checked = document.getElementById('f-consent').checked;
+  const cb = document.getElementById('f-consent');
+  const checked = cb ? cb.checked : false;
   const box = document.getElementById('informed-consent-box');
   const err = document.getElementById('err-consent');
-  err.style.display = 'none';
-  box.style.borderColor = checked ? 'var(--teal-mid)' : 'var(--cream-dark)';
-  box.style.boxShadow = checked ? '0 0 0 3px rgba(42,138,151,0.1)' : 'none';
+  if (err) err.style.display = 'none';
+  if (box) {
+    box.style.borderColor = checked ? 'var(--teal-mid)' : 'var(--cream-dark)';
+    box.style.boxShadow = checked ? '0 0 0 3px rgba(94,97,230,0.1)' : 'none';
+  }
+  updateSubmitState();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1167,69 +1172,5 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
-
-<!-- ──────────── DONASI SECTION ──────────── -->
-<section id="donasi" style="background:linear-gradient(135deg,#f0f9ff 0%,#f7f4ef 50%,#f0fdf4 100%);padding:64px 24px;">
-  <div style="max-width:680px;margin:0 auto;text-align:center;">
-
-    <!-- Icon -->
-    <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--teal-deep),var(--sage));border-radius:20px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(26,95,106,0.2);">
-      🌿
-    </div>
-
-    <!-- Label kecil -->
-    <div style="display:inline-block;background:rgba(42,138,151,0.1);border:1px solid rgba(42,138,151,0.2);color:var(--teal-mid);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px;">
-      Tumbuh Bersama
-    </div>
-
-    <!-- Judul -->
-    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,36px);color:var(--teal-deep);margin:0 0 16px;line-height:1.3;">
-      Setiap Kebaikan Kecil<br>Menciptakan Ruang yang Lebih Besar
-    </h2>
-
-    <!-- Deskripsi -->
-    <p style="font-size:16px;color:var(--text-mid);line-height:1.8;margin:0 auto 12px;max-width:560px;">
-      HealMind hadir sebagai ruang aman sepenuhnya gratis untuk siapapun yang membutuhkan
-      teman berbicara. Kami percaya bahwa kesehatan mental bukan kemewahan.
-    </p>
-    <p style="font-size:15px;color:var(--text-light);line-height:1.8;margin:0 auto 32px;max-width:520px;font-style:italic;">
-      Jika kamu merasa terbantu, atau sekadar ingin ikut menjaga nyala ruang ini —
-      
-      dukungan kecilmu berarti sangat besar bagi teman-teman yang akan datang setelah kamu. 💚
-    </p>
-
-    <!-- Tombol donasi -->
-    <a href="https://saweria.co/awaremind"
-       target="_blank" rel="noopener"
-       id="donasi-btn"
-       style="display:inline-flex;align-items:center;gap:10px;
-              background:linear-gradient(135deg,var(--teal-deep),var(--teal-mid));
-              color:white;text-decoration:none;
-              padding:15px 36px;border-radius:50px;
-              font-size:16px;font-weight:600;font-family:'DM Sans',sans-serif;
-              box-shadow:0 8px 28px rgba(26,95,106,0.28);
-              transition:all 0.3s cubic-bezier(0.4,0,0.2,1);"
-       onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 36px rgba(26,95,106,0.35)'"
-       onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 8px 28px rgba(26,95,106,0.28)'">
-      <span>🌱</span>
-      <span>Dukung AwareMind ✦</span>
-    </a>
-
-    <!-- Catatan kecil -->
-    <p style="font-size:12px;color:var(--text-light);margin-top:16px;opacity:0.75;">
-      Tidak ada kewajiban. Tidak ada ekspektasi. Hanya rasa terima kasih yang tulus. 🙏
-    </p>
-
-    <!-- Divider dekoratif -->
-    <div style="display:flex;align-items:center;gap:14px;margin-top:40px;max-width:400px;margin-left:auto;margin-right:auto;">
-      <div style="flex:1;height:1px;background:linear-gradient(to right,transparent,var(--cream-dark));"></div>
-      <span style="font-size:13px;color:var(--text-light);white-space:nowrap;">Bersama kita bisa hadir untuk lebih banyak jiwa</span>
-      <div style="flex:1;height:1px;background:linear-gradient(to left,transparent,var(--cream-dark));"></div>
-    </div>
-
-  </div>
-</section>
-<!-- ──────────── END DONASI ──────────── -->
-
 </body>
 </html>
