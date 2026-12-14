@@ -228,6 +228,7 @@
     .day-slots { grid-template-columns: 1fr; }
     .pill-option { min-width: 100%; }
   }
+.hm-profile-only > :not(#modal-bio-section):not(#hm-profile-closed) {display:none !important;}
 </style>
 </head>
 <body>
@@ -259,7 +260,8 @@
     <h1>Temukan Konselor<br>yang Tepat Untukmu</h1>
     <p>Ruang aman, tanpa penilaian. Mulai perjalanan pulih bersama konselor profesional kami.</p>
     <button class="hero-cta" onclick="showView('konselor')">Lihat Konselor</button>
-    <button class="hero-cta ghost" onclick="quickBook()">Booking Slot Tercepat</button>
+    <button class="hero-cta ghost" id="hm-quick-book" onclick="quickBook()" disabled>Memuat Jadwal...</button>
+    <p id="hm-landing-notice" role="status" style="max-width:620px;margin:20px auto 0;color:white;line-height:1.6" hidden></p>
 
     <div class="hero-stats">
       <div class="stat"><div class="stat-num" id="stat-konselor">—</div><div class="stat-label">Konselor Aktif</div></div>
@@ -623,16 +625,22 @@ const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep'
 // ═══════════════════════════════════════════════════════════════
 // CONFIG — Ganti dengan URL Google Apps Script kamu setelah deploy
 // ═══════════════════════════════════════════════════════════════
+let bookingSettings = null;
+let bookingSubmitting = false;
+let catalogLoadId = 0;
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygao8NIG0fBhWaEEO6poM-Ry2lBQTQ634mWeY-DjyzbT9GBBoAJReoxia7rMfv4v4y/exec';
 
+function bookingAllowed(k) { return !!(k && k.status === 'aktif' && k.bookingOpen !== false && bookingSettings && bookingSettings.bookingOpen === true); }
+function bookingNotice(k) { return bookingSettings && !bookingSettings.bookingOpen ? bookingSettings.notice : 'Jadwal konselor ini sedang penuh atau tidak tersedia.'; }
+function updateLandingBooking(){ const btn=document.getElementById('hm-quick-book'), note=document.getElementById('hm-landing-notice'); const available=!!(bookingSettings?.bookingOpen && konselorData.some(k=>bookingAllowed(k) && k.slots.some(s=>!s.taken))); btn.disabled=!available; btn.textContent=available?'Booking Slot Tercepat':bookingSettings?'Jadwal Penuh':'Jadwal Belum Tersedia'; note.hidden=available; note.textContent=bookingSettings?(bookingSettings.bookingOpen?'Belum ada slot konseling yang tersedia.':bookingSettings.notice):'Jadwal belum dapat dimuat. Silakan coba kembali.'; }
 async function gasCall(fn, ...args) {
   if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL')) {
     throw new Error('SCRIPT_URL belum diisi! Buka index.html dan isi SCRIPT_URL dengan URL Apps Script kamu.');
   }
   try {
     let res;
-    if (fn === 'getAllKonselorPublic') {
-      res = await fetch(SCRIPT_URL + '?action=getAllKonselorPublic', { redirect: 'follow' });
+    if (fn === 'getAllKonselorPublic' || fn === 'getBookingSettingsPublic') {
+      res = await fetch(SCRIPT_URL + '?action=' + fn, { redirect: 'follow', cache:'no-store' });
     } else {
       res = await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -712,16 +720,27 @@ function konselorMatchesSearch(k) {
 // LOAD & FILTERS
 // ═══════════════════════════════════════════════════════════════════════════
 async function loadKonselor() {
+  const loadId=++catalogLoadId;
   const grid = document.getElementById('konselor-grid');
   grid.innerHTML = Array(6).fill('<div class="skeleton-card"></div>').join('');
   try {
-    const data = await gasCall('getAllKonselorPublic');
+    const [data,settings] = await Promise.all([gasCall('getAllKonselorPublic'),gasCall('getBookingSettingsPublic')]);
+    if(loadId!==catalogLoadId) return;
+    if (!settings || settings.success !== true || typeof settings.bookingOpen !== 'boolean') throw new Error('Pengaturan booking tidak tersedia.');
+    bookingSettings = settings;
+    let notice = document.getElementById('hm-booking-notice');
+    if (!notice) { notice=document.createElement('div'); notice.id='hm-booking-notice'; notice.setAttribute('role','status'); notice.style.cssText='margin:12px auto;padding:14px;border-radius:12px;background:#fff2db;color:#78551b;text-align:center;max-width:900px'; grid.parentNode.insertBefore(notice,grid); }
+    notice.style.display = settings.bookingOpen ? 'none' : 'block';
+    notice.textContent = settings.notice;
     konselorData = Array.isArray(data) ? data : [];
     const statEl = document.getElementById('stat-konselor');
     if (statEl) statEl.textContent = konselorData.filter(k => k.status === 'aktif').length + '+';
     populateTopikChips();
-    renderCurrentMode();
+    renderCurrentMode(); updateLandingBooking();
   } catch (err) {
+    if(loadId!==catalogLoadId) return;
+    bookingSettings = null; konselorData = []; updateLandingBooking();
+    const oldNotice=document.getElementById('hm-booking-notice'); if(oldNotice) oldNotice.style.display='none';
     grid.innerHTML = '<div class="empty-state"><p>Gagal memuat data. <button class="card-btn" style="max-width:140px;margin-top:12px;" onclick="loadKonselor()">Coba lagi</button></p></div>';
   }
 }
@@ -775,20 +794,21 @@ function renderKonselorGrid() {
   const filtered = konselorData.filter(k => {
     if (!konselorMatchesSearch(k)) return false;
     if (!passesFilters(k, null)) return false;
-    return !filters.time && !filters.day ? true : k.slots.some(s => !s.taken && passesFilters(k, s));
+    return !filters.time && !filters.day ? true : bookingAllowed(k) && k.slots.some(s => !s.taken && passesFilters(k, s));
   });
 
   if (!filtered.length) { grid.innerHTML = '<div class="empty-state"><p>Tidak ada konselor dengan filter ini.</p><button class="card-btn" style="max-width:140px;margin:14px auto 0;" onclick="resetFilters()">Reset Filter</button></div>'; return; }
 
   grid.innerHTML = filtered.map(k => {
-    const next = k.slots.find(s => !s.taken && passesFilters(k, s));
-    const totalAvail = k.slots.filter(s => !s.taken && passesFilters(k, s)).length;
+    const next = bookingAllowed(k) ? k.slots.find(s => !s.taken && passesFilters(k, s)) : null;
+    const full = !bookingAllowed(k) || !k.slots.some(s => !s.taken);
+    const totalAvail = bookingAllowed(k) ? k.slots.filter(s => !s.taken && passesFilters(k, s)).length : 0;
     return `
-      <div class="konselor-card ${k.status === 'sibuk' ? 'busy' : ''}">
+      <div class="konselor-card ${full ? 'busy' : ''}">
         <div class="card-photo" onclick="openModal('${escAttr(k.id)}')">
           ${k.foto ? `<img src="${escAttr(k.foto)}" onerror="this.remove()">` : ''}
           <div class="card-photo-initials">${escHtml(getInitials(k.nama))}</div>
-          <div class="card-status ${k.status === 'aktif' ? 'status-aktif' : 'status-sibuk'}">${k.status === 'aktif' ? 'Aktif' : 'Sibuk'}</div>
+          <div class="card-status ${full ? 'status-sibuk' : 'status-aktif'}">${full ? 'Jadwal Penuh' : 'Aktif'}</div>
         </div>
         <div class="card-body">
           <div class="card-name">${escHtml(k.nama)}</div>
@@ -800,7 +820,7 @@ function renderKonselorGrid() {
           }
           <div class="card-actions">
             <button class="card-btn secondary" onclick="openModal('${escAttr(k.id)}')">Lihat Profil</button>
-            <button class="card-btn" onclick='quickBookKonselor(${JSON.stringify(String(k.id))})' ${!next ? 'disabled' : ''}>Booking</button>
+            <button class="card-btn" onclick='quickBookKonselor(${JSON.stringify(String(k.id))})' ${!next ? 'disabled' : ''}>${full ? 'Jadwal Penuh' : 'Booking'}</button>
           </div>
         </div>
       </div>
@@ -812,7 +832,7 @@ function renderJadwalTimeline() {
   const wrap = document.getElementById('jadwal-timeline');
   const allSlots = [];
   konselorData.forEach(k => {
-    if (k.status !== 'aktif') return;
+    if (!bookingAllowed(k)) return;
     if (!konselorMatchesSearch(k)) return;
     if (filters.topik && !k.spesialis.some(s => s.toLowerCase().includes(filters.topik.toLowerCase()))) return;
     k.slots.forEach(s => {
@@ -851,6 +871,7 @@ function renderJadwalTimeline() {
 // MODAL & BOOKING
 // ═══════════════════════════════════════════════════════════════════════════
 function openModal(id) {
+  if(bookingSubmitting) return;
   const k = konselorData.find(x => String(x.id) === String(id));
   if (!k) return;
   selectedKonselor = k;
@@ -894,20 +915,31 @@ function openModal(id) {
   updateSubmitState();
   document.getElementById('submit-btn').innerHTML = 'Konfirmasi Pendaftaran';
 
+  const body = document.getElementById('modal-body');
+  let note = document.getElementById('hm-profile-closed');
+  if (!note) { note=document.createElement('div'); note.id='hm-profile-closed'; note.style.cssText='padding:14px;border-radius:12px;background:#fff2db;color:#78551b;margin-top:12px'; body.appendChild(note); }
+  const full = !bookingAllowed(k) || !k.slots.some(s=>!s.taken);
+  body.classList.toggle('hm-profile-only', full);
+  note.hidden = !full; note.textContent = bookingNotice(k);
   document.getElementById('booking-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
 function openModalWithSlot(id, iso) {
+  if(bookingSubmitting) return;
+  const k = konselorData.find(x=>String(x.id)===String(id));
+  if (!bookingAllowed(k)) { if(k) openModal(id); return; }
   openModal(id);
   setTimeout(() => {
-    const target = selectedKonselor.slots.find(s => s.iso === iso);
+    if (!selectedKonselor || String(selectedKonselor.id)!==String(id) || !bookingAllowed(selectedKonselor)) return;
+    const target = selectedKonselor.slots.find(s => s.iso === iso && !s.taken);
     if (target) {
       const now = new Date(); now.setHours(0,0,0,0);
       const diffDays = Math.floor((new Date(iso) - now) / 86400000);
       modalWeekFilter[0] = Math.min(3, Math.floor(diffDays / 7));
       renderModalSlots(1);
       setTimeout(() => {
+        if (!selectedKonselor || String(selectedKonselor.id)!==String(id) || !bookingAllowed(selectedKonselor)) return;
         document.querySelectorAll('#slots-grid-1 .slot[data-iso]').forEach(s => {
           if (s.getAttribute('data-iso') === iso) selectSlot(1, s, target);
         });
@@ -979,6 +1011,7 @@ function renderModalSlots(sesiIdx) {
 function setModalWeek(sesiIdx, i) { modalWeekFilter[sesiIdx - 1] = i; renderModalSlots(sesiIdx); }
 
 function selectSlot(sesiIdx, el, slot) {
+  if (!bookingAllowed(selectedKonselor) || slot.taken) return;
   document.querySelectorAll('#slots-grid-' + sesiIdx + ' .slot').forEach(s => s.classList.remove('selected', 'selected-2'));
   el.classList.add(sesiIdx === 1 ? 'selected' : 'selected-2');
   selectedSlots[sesiIdx - 1] = slot;
@@ -997,6 +1030,7 @@ function selectSlot(sesiIdx, el, slot) {
 }
 
 function isBookingReadyToShowForm() {
+  if (!bookingAllowed(selectedKonselor)) return false;
   if (sesiCount === 1) return !!selectedSlots[0];
   return !!selectedSlots[0] && !!selectedSlots[1];
 }
@@ -1015,6 +1049,7 @@ function updateSlotSummary() {
 }
 
 function closeModal() {
+  if(bookingSubmitting) {showToast('Pendaftaran sedang dikirim.','error');return;}
   const cb = document.getElementById('f-consent');
   if (cb) { cb.checked = false; onConsentChange(); }
   document.getElementById('booking-overlay').classList.remove('open');
@@ -1036,10 +1071,12 @@ function updateSubmitState() {
   const slotsOk = isBookingReadyToShowForm();
   const metodeOk = !!selectedMetode;
   const consentOk = consent && consent.checked;
-  btn.disabled = !(slotsOk && metodeOk && consentOk);
+  btn.disabled = bookingSubmitting || !(slotsOk && metodeOk && consentOk);
 }
 
 async function submitBooking() {
+  if(bookingSubmitting) return;
+  if (!bookingAllowed(selectedKonselor)) { showToast(bookingNotice(selectedKonselor),'error'); return; }
   const nama = document.getElementById('f-nama').value.trim();
   const usia = document.getElementById('f-usia').value.trim();
   const wa = document.getElementById('f-wa').value.trim();
@@ -1075,14 +1112,14 @@ async function submitBooking() {
   if (!selectedMetode) { showToast('Pilih metode konseling terlebih dahulu.', 'error'); return; }
 
   const btn = document.getElementById('submit-btn');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Mengirim...';
+  bookingSubmitting=true; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Mengirim...';
 
   const jadwalList = selectedSlots.filter(Boolean).map(s => ({ label: `${formatShortDate(s.iso)} ${formatShortTime(s.iso)}`, iso: s.iso }));
 
   const payload = {
     namaKlien: nama, usiaKlien: usia, waKlien: wa, emailKlien: email, keluhanKlien: keluhan,
     jenisKelamin: gender, durasiMasalah: durasi, topikSpesifik: topik, ceritaMasalah: cerita,
-    namaKonselor: selectedKonselor.nama, emailKonselor: selectedKonselor.email,
+    konselorId: selectedKonselor.id, namaKonselor: selectedKonselor.nama, emailKonselor: selectedKonselor.email,
     jumlahSesi: sesiCount, metodeKonseling: selectedMetode,
     jadwal: jadwalList.map(j => j.label).join(' & '),
     jadwalDetail: jadwalList
@@ -1090,7 +1127,8 @@ async function submitBooking() {
 
   try {
     const res = await gasCall('submitBookingApi', payload);
-    if (!res || !res.success) throw new Error((res && res.error) || 'Gagal menyimpan booking.');
+    bookingSubmitting=false;
+    if (!res || !res.success) { if (res && ['BOOKING_CLOSED','COUNSELOR_FULL'].includes(res.code)) { closeModal(); loadKonselor(); } throw new Error((res && res.error) || 'Gagal menyimpan booking.'); }
 
     document.getElementById('modal-body').style.display = 'none';
     document.getElementById('success-screen').classList.add('visible');
@@ -1099,6 +1137,7 @@ async function submitBooking() {
 
     setTimeout(loadKonselor, 500);
   } catch (err) {
+    bookingSubmitting=false;
     showToast(String(err.message || err), 'error');
     btn.disabled = false; btn.textContent = 'Konfirmasi Pendaftaran';
     updateSubmitState();
@@ -1106,9 +1145,11 @@ async function submitBooking() {
 }
 
 function quickBook() {
+  if(bookingSubmitting) return;
+  if(!bookingSettings?.bookingOpen){showToast(bookingSettings?.notice||'Jadwal belum tersedia.','error');showView('konselor');return;}
   let earliest = null;
   konselorData.forEach(k => {
-    if (k.status !== 'aktif') return;
+    if (!bookingAllowed(k)) return;
     const next = k.slots.find(s => !s.taken);
     if (!next) return;
     if (!earliest || next.iso < earliest.slot.iso) earliest = { konselor: k, slot: next };
@@ -1121,6 +1162,7 @@ function quickBook() {
 function quickBookKonselor(id) {
   const k = konselorData.find(x => String(x.id) === String(id));
   if (!k) return;
+  if (!bookingAllowed(k)) { openModal(id); return; }
   const next = k.slots.find(s => !s.taken);
   if (!next) { showToast('Tidak ada slot tersedia untuk konselor ini.', 'error'); return; }
   openModalWithSlot(k.id, next.iso);
@@ -1166,6 +1208,7 @@ function onConsentChange() {
 
 document.addEventListener('DOMContentLoaded', () => {
   showView('landing'); loadKonselor();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden && !bookingSubmitting) loadKonselor();});
   document.addEventListener('input', function(e) {
     if (e.target && e.target.id === 'f-cerita') {
       const count = document.getElementById('cerita-count');
