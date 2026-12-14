@@ -260,7 +260,8 @@
     <h1>Temukan Konselor<br>yang Tepat Untukmu</h1>
     <p>Ruang aman, tanpa penilaian. Mulai perjalanan pulih bersama konselor profesional kami.</p>
     <button class="hero-cta" onclick="showView('konselor')">Lihat Konselor</button>
-    <button class="hero-cta ghost" onclick="quickBook()">Booking Slot Tercepat</button>
+    <button class="hero-cta ghost" id="hm-quick-book" onclick="quickBook()" disabled>Memuat Jadwal...</button>
+    <p id="hm-landing-notice" role="status" style="max-width:620px;margin:20px auto 0;color:white;line-height:1.6" hidden></p>
 
     <div class="hero-stats">
       <div class="stat"><div class="stat-num" id="stat-konselor">—</div><div class="stat-label">Konselor Aktif</div></div>
@@ -625,10 +626,13 @@ const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep'
 // CONFIG — Ganti dengan URL Google Apps Script kamu setelah deploy
 // ═══════════════════════════════════════════════════════════════
 let bookingSettings = null;
+let bookingSubmitting = false;
+let catalogLoadId = 0;
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygao8NIG0fBhWaEEO6poM-Ry2lBQTQ634mWeY-DjyzbT9GBBoAJReoxia7rMfv4v4y/exec';
 
 function bookingAllowed(k) { return !!(k && k.status === 'aktif' && k.bookingOpen !== false && bookingSettings && bookingSettings.bookingOpen === true); }
 function bookingNotice(k) { return bookingSettings && !bookingSettings.bookingOpen ? bookingSettings.notice : 'Jadwal konselor ini sedang penuh atau tidak tersedia.'; }
+function updateLandingBooking(){ const btn=document.getElementById('hm-quick-book'), note=document.getElementById('hm-landing-notice'); const available=!!(bookingSettings?.bookingOpen && konselorData.some(k=>bookingAllowed(k) && k.slots.some(s=>!s.taken))); btn.disabled=!available; btn.textContent=available?'Booking Slot Tercepat':bookingSettings?'Jadwal Penuh':'Jadwal Belum Tersedia'; note.hidden=available; note.textContent=bookingSettings?(bookingSettings.bookingOpen?'Belum ada slot konseling yang tersedia.':bookingSettings.notice):'Jadwal belum dapat dimuat. Silakan coba kembali.'; }
 async function gasCall(fn, ...args) {
   if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL')) {
     throw new Error('SCRIPT_URL belum diisi! Buka index.html dan isi SCRIPT_URL dengan URL Apps Script kamu.');
@@ -716,10 +720,12 @@ function konselorMatchesSearch(k) {
 // LOAD & FILTERS
 // ═══════════════════════════════════════════════════════════════════════════
 async function loadKonselor() {
+  const loadId=++catalogLoadId;
   const grid = document.getElementById('konselor-grid');
   grid.innerHTML = Array(6).fill('<div class="skeleton-card"></div>').join('');
   try {
     const [data,settings] = await Promise.all([gasCall('getAllKonselorPublic'),gasCall('getBookingSettingsPublic')]);
+    if(loadId!==catalogLoadId) return;
     if (!settings || settings.success !== true || typeof settings.bookingOpen !== 'boolean') throw new Error('Pengaturan booking tidak tersedia.');
     bookingSettings = settings;
     let notice = document.getElementById('hm-booking-notice');
@@ -730,9 +736,11 @@ async function loadKonselor() {
     const statEl = document.getElementById('stat-konselor');
     if (statEl) statEl.textContent = konselorData.filter(k => k.status === 'aktif').length + '+';
     populateTopikChips();
-    renderCurrentMode();
+    renderCurrentMode(); updateLandingBooking();
   } catch (err) {
-    bookingSettings = null; konselorData = [];
+    if(loadId!==catalogLoadId) return;
+    bookingSettings = null; konselorData = []; updateLandingBooking();
+    const oldNotice=document.getElementById('hm-booking-notice'); if(oldNotice) oldNotice.style.display='none';
     grid.innerHTML = '<div class="empty-state"><p>Gagal memuat data. <button class="card-btn" style="max-width:140px;margin-top:12px;" onclick="loadKonselor()">Coba lagi</button></p></div>';
   }
 }
@@ -863,6 +871,7 @@ function renderJadwalTimeline() {
 // MODAL & BOOKING
 // ═══════════════════════════════════════════════════════════════════════════
 function openModal(id) {
+  if(bookingSubmitting) return;
   const k = konselorData.find(x => String(x.id) === String(id));
   if (!k) return;
   selectedKonselor = k;
@@ -917,17 +926,20 @@ function openModal(id) {
 }
 
 function openModalWithSlot(id, iso) {
+  if(bookingSubmitting) return;
   const k = konselorData.find(x=>String(x.id)===String(id));
   if (!bookingAllowed(k)) { if(k) openModal(id); return; }
   openModal(id);
   setTimeout(() => {
-    const target = selectedKonselor.slots.find(s => s.iso === iso);
+    if (!selectedKonselor || String(selectedKonselor.id)!==String(id) || !bookingAllowed(selectedKonselor)) return;
+    const target = selectedKonselor.slots.find(s => s.iso === iso && !s.taken);
     if (target) {
       const now = new Date(); now.setHours(0,0,0,0);
       const diffDays = Math.floor((new Date(iso) - now) / 86400000);
       modalWeekFilter[0] = Math.min(3, Math.floor(diffDays / 7));
       renderModalSlots(1);
       setTimeout(() => {
+        if (!selectedKonselor || String(selectedKonselor.id)!==String(id) || !bookingAllowed(selectedKonselor)) return;
         document.querySelectorAll('#slots-grid-1 .slot[data-iso]').forEach(s => {
           if (s.getAttribute('data-iso') === iso) selectSlot(1, s, target);
         });
@@ -1037,6 +1049,7 @@ function updateSlotSummary() {
 }
 
 function closeModal() {
+  if(bookingSubmitting) {showToast('Pendaftaran sedang dikirim.','error');return;}
   const cb = document.getElementById('f-consent');
   if (cb) { cb.checked = false; onConsentChange(); }
   document.getElementById('booking-overlay').classList.remove('open');
@@ -1058,10 +1071,11 @@ function updateSubmitState() {
   const slotsOk = isBookingReadyToShowForm();
   const metodeOk = !!selectedMetode;
   const consentOk = consent && consent.checked;
-  btn.disabled = !(slotsOk && metodeOk && consentOk);
+  btn.disabled = bookingSubmitting || !(slotsOk && metodeOk && consentOk);
 }
 
 async function submitBooking() {
+  if(bookingSubmitting) return;
   if (!bookingAllowed(selectedKonselor)) { showToast(bookingNotice(selectedKonselor),'error'); return; }
   const nama = document.getElementById('f-nama').value.trim();
   const usia = document.getElementById('f-usia').value.trim();
@@ -1098,7 +1112,7 @@ async function submitBooking() {
   if (!selectedMetode) { showToast('Pilih metode konseling terlebih dahulu.', 'error'); return; }
 
   const btn = document.getElementById('submit-btn');
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Mengirim...';
+  bookingSubmitting=true; btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Mengirim...';
 
   const jadwalList = selectedSlots.filter(Boolean).map(s => ({ label: `${formatShortDate(s.iso)} ${formatShortTime(s.iso)}`, iso: s.iso }));
 
@@ -1113,6 +1127,7 @@ async function submitBooking() {
 
   try {
     const res = await gasCall('submitBookingApi', payload);
+    bookingSubmitting=false;
     if (!res || !res.success) { if (res && ['BOOKING_CLOSED','COUNSELOR_FULL'].includes(res.code)) { closeModal(); loadKonselor(); } throw new Error((res && res.error) || 'Gagal menyimpan booking.'); }
 
     document.getElementById('modal-body').style.display = 'none';
@@ -1122,6 +1137,7 @@ async function submitBooking() {
 
     setTimeout(loadKonselor, 500);
   } catch (err) {
+    bookingSubmitting=false;
     showToast(String(err.message || err), 'error');
     btn.disabled = false; btn.textContent = 'Konfirmasi Pendaftaran';
     updateSubmitState();
@@ -1129,6 +1145,8 @@ async function submitBooking() {
 }
 
 function quickBook() {
+  if(bookingSubmitting) return;
+  if(!bookingSettings?.bookingOpen){showToast(bookingSettings?.notice||'Jadwal belum tersedia.','error');showView('konselor');return;}
   let earliest = null;
   konselorData.forEach(k => {
     if (!bookingAllowed(k)) return;
@@ -1190,6 +1208,7 @@ function onConsentChange() {
 
 document.addEventListener('DOMContentLoaded', () => {
   showView('landing'); loadKonselor();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden && !bookingSubmitting) loadKonselor();});
   document.addEventListener('input', function(e) {
     if (e.target && e.target.id === 'f-cerita') {
       const count = document.getElementById('cerita-count');
