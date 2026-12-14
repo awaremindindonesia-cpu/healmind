@@ -229,6 +229,19 @@
     .pill-option { min-width: 100%; }
   }
 .hm-profile-only > :not(#modal-bio-section):not(#hm-profile-closed) {display:none !important;}
+  .hm-status {max-width:1052px;margin:16px auto;padding:16px 20px;border-radius:12px;border:1px solid #b7c7f9;background:#eef2ff;color:#263a77;line-height:1.55;}
+  .hm-status strong {display:block;font-size:16px;margin-bottom:4px;}
+  .hm-status p {font-size:14px;overflow-wrap:anywhere;}
+  .hm-status[data-state="closed"],.hm-status[data-state="full"] {background:#fff3da;border-color:#e9bc69;color:#68430b;}
+  .hm-status[data-state="error"] {background:#fff0f0;border-color:#e5b2b2;color:#852424;}
+  .hm-status button {margin-top:10px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;padding:8px 12px;font:inherit;cursor:pointer;}
+  .hm-status [hidden],.hm-status[hidden] {display:none !important;}
+  .konselor-card.busy {opacity:1;}
+  .card-btn:disabled,.hero-cta:disabled {opacity:1;cursor:not-allowed;transform:none;}
+  .card-btn:disabled {background:#e8eaf2;color:#454c60;}
+  .hero-cta.ghost:disabled {background:rgba(255,255,255,.15);color:#fff;}
+  .hm-card-reason {font-size:13px;line-height:1.5;color:#745019;margin-bottom:12px;overflow-wrap:anywhere;}
+  @media(max-width:1100px){.hm-status{margin:12px 16px;}}
 </style>
 </head>
 <body>
@@ -250,6 +263,11 @@
     </nav>
   </div>
 </header>
+<section id="hm-global-status" class="hm-status" role="status" aria-live="polite" hidden>
+  <strong id="hm-status-title"></strong>
+  <p id="hm-status-text"></p>
+  <button type="button" id="hm-status-retry" onclick="loadKonselor()" hidden>Coba muat ulang jadwal</button>
+</section>
 
 <div class="toast" id="toast"></div>
 
@@ -628,11 +646,70 @@ const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep'
 let bookingSettings = null;
 let bookingSubmitting = false;
 let catalogLoadId = 0;
+let catalogReady = false;
+let catalogBusy = false;
+let settingsRefreshing = false;
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbygao8NIG0fBhWaEEO6poM-Ry2lBQTQ634mWeY-DjyzbT9GBBoAJReoxia7rMfv4v4y/exec';
 
-function bookingAllowed(k) { return !!(k && k.status === 'aktif' && k.bookingOpen !== false && bookingSettings && bookingSettings.bookingOpen === true); }
-function bookingNotice(k) { return bookingSettings && !bookingSettings.bookingOpen ? bookingSettings.notice : 'Jadwal konselor ini sedang penuh atau tidak tersedia.'; }
-function updateLandingBooking(){ const btn=document.getElementById('hm-quick-book'), note=document.getElementById('hm-landing-notice'); const available=!!(bookingSettings?.bookingOpen && konselorData.some(k=>bookingAllowed(k) && k.slots.some(s=>!s.taken))); btn.disabled=!available; btn.textContent=available?'Booking Slot Tercepat':bookingSettings?'Jadwal Penuh':'Jadwal Belum Tersedia'; note.hidden=available; note.textContent=bookingSettings?(bookingSettings.bookingOpen?'Belum ada slot konseling yang tersedia.':bookingSettings.notice):'Jadwal belum dapat dimuat. Silakan coba kembali.'; }
+function bookingAllowed(k) { return !!(k && k.status === 'aktif' && k.bookingOpen !== false && bookingSettings?.bookingOpen === true); }
+function hasBookableSlot(k) { return bookingAllowed(k) && Array.isArray(k.slots) && k.slots.some(s=>!s.taken); }
+function bookingNotice(k) {
+  if (!bookingSettings) return 'Status pendaftaran belum dapat dimuat. Silakan coba kembali.';
+  if (!bookingSettings.bookingOpen) return bookingSettings.notice || 'Pendaftaran konseling ditutup sementara. Nantikan pembukaan sesi berikutnya.';
+  if (!catalogReady) return 'Jadwal konselor belum dapat dimuat. Silakan coba kembali.';
+  return 'Jadwal konselor ini sedang penuh atau belum tersedia. Profil tetap dapat dilihat.';
+}
+function getPublicBookingStatus() {
+  if(!bookingSettings) return {state:'error',title:'Status pendaftaran belum tersedia',text:'Kami belum dapat memeriksa status booking. Silakan muat ulang jadwal.'};
+  if(!bookingSettings.bookingOpen) return {state:'closed',title:'Pendaftaran Konseling Ditutup Sementara',text:bookingNotice(null)+' Booking yang sudah terdaftar tetap berjalan sesuai konfirmasi.'};
+  if(!catalogReady) return {state:'error',title:'Jadwal belum dapat dimuat',text:'Pendaftaran dibuka, tetapi daftar jadwal belum dapat diperiksa. Silakan muat ulang.'};
+  const scheduled=bookingSettings.mode==='scheduled' && /^\d{4}-\d{2}-\d{2}$/.test(bookingSettings.lastBookingDate||'');
+  const date=scheduled?new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}).format(new Date(bookingSettings.lastBookingDate+'T12:00:00+07:00')):'';
+  const end=scheduled?' Pendaftaran dibuka hingga '+date+', pukul 23.59 WIB, selama slot masih tersedia.':'';
+  if(!konselorData.some(hasBookableSlot)) return {state:'full',title:'Seluruh Jadwal Sedang Penuh atau Belum Tersedia',text:'Saat ini belum ada slot yang bisa dipesan. Kamu tetap dapat melihat profil konselor.'+end};
+  if(scheduled) return {state:'scheduled',title:'Pendaftaran Konseling Dibuka Terbatas',text:'Booking tersedia hingga '+date+', pukul 23.59 WIB, selama slot masih tersedia.'};
+  return {state:'open',title:'',text:''};
+}
+function updateLandingBooking(){
+  const status=getPublicBookingStatus(), panel=document.getElementById('hm-global-status');
+  panel.hidden=status.state==='open'; panel.dataset.state=status.state;
+  document.getElementById('hm-status-title').textContent=status.title;
+  document.getElementById('hm-status-text').textContent=status.text;
+  document.getElementById('hm-status-retry').hidden=status.state!=='error';
+  const btn=document.getElementById('hm-quick-book'), note=document.getElementById('hm-landing-notice');
+  const available=!!(catalogReady && konselorData.some(hasBookableSlot));
+  btn.disabled=!available;
+  btn.textContent=available?'Booking Slot Tercepat':status.state==='closed'?'Pendaftaran Ditutup':status.state==='full'?'Jadwal Penuh':'Jadwal Belum Tersedia';
+  note.hidden=available && status.state!=='scheduled';
+  note.textContent=status.text;
+}
+function syncOpenProfile(){
+  const overlay=document.getElementById('booking-overlay'), body=document.getElementById('modal-body'), note=document.getElementById('hm-profile-closed');
+  if(!selectedKonselor || !overlay.classList.contains('open') || !note || bookingSubmitting || document.getElementById('success-screen').classList.contains('visible')) return;
+  const latest=konselorData.find(k=>String(k.id)===String(selectedKonselor.id));
+  const full=!catalogReady || !hasBookableSlot(latest);
+  // If closure happens while a form is open, prevent further interaction without resetting its fields.
+  body.classList.toggle('hm-profile-only',full); note.hidden=!full; note.textContent=bookingNotice(latest);
+  if(full){selectedSlots=[null,null];document.getElementById('booking-form-section').classList.remove('visible');document.getElementById('slot-summary').classList.remove('visible');}
+  if(latest) selectedKonselor=latest;
+  if(!full){renderModalSlots(1);renderModalSlots(2);}
+  updateSubmitState();
+}
+async function refreshBookingStatus(){
+  if(settingsRefreshing || catalogBusy || bookingSubmitting || document.hidden) return;
+  settingsRefreshing=true;
+  const epoch=catalogLoadId;
+  try {
+    const s=await gasCall('getBookingSettingsPublic');
+    if(epoch!==catalogLoadId) return;
+    if(!s || s.success!==true || typeof s.bookingOpen!=='boolean') throw Error('Status tidak valid');
+    const changed=JSON.stringify(bookingSettings)!==JSON.stringify(s);
+    bookingSettings=s;
+    if(changed){updateLandingBooking();renderCurrentMode();syncOpenProfile();}
+  } catch(e) {
+    if(epoch===catalogLoadId){bookingSettings=null;updateLandingBooking();renderCurrentMode();syncOpenProfile();}
+  } finally{settingsRefreshing=false;}
+}
 async function gasCall(fn, ...args) {
   if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_URL')) {
     throw new Error('SCRIPT_URL belum diisi! Buka index.html dan isi SCRIPT_URL dengan URL Apps Script kamu.');
@@ -721,28 +798,29 @@ function konselorMatchesSearch(k) {
 // ═══════════════════════════════════════════════════════════════════════════
 async function loadKonselor() {
   const loadId=++catalogLoadId;
+  catalogBusy=true;
   const grid = document.getElementById('konselor-grid');
   grid.innerHTML = Array(6).fill('<div class="skeleton-card"></div>').join('');
   try {
-    const [data,settings] = await Promise.all([gasCall('getAllKonselorPublic'),gasCall('getBookingSettingsPublic')]);
+    const [dataResult,settingsResult] = await Promise.allSettled([gasCall('getAllKonselorPublic'),gasCall('getBookingSettingsPublic')]);
+    const settings=settingsResult.status==='fulfilled'?settingsResult.value:null;
+    const data=dataResult.status==='fulfilled'?dataResult.value:null;
     if(loadId!==catalogLoadId) return;
-    if (!settings || settings.success !== true || typeof settings.bookingOpen !== 'boolean') throw new Error('Pengaturan booking tidak tersedia.');
+    if (!settings || settings.success !== true || typeof settings.bookingOpen !== 'boolean') {bookingSettings=null;throw new Error('Pengaturan booking tidak tersedia.');}
     bookingSettings = settings;
-    let notice = document.getElementById('hm-booking-notice');
-    if (!notice) { notice=document.createElement('div'); notice.id='hm-booking-notice'; notice.setAttribute('role','status'); notice.style.cssText='margin:12px auto;padding:14px;border-radius:12px;background:#fff2db;color:#78551b;text-align:center;max-width:900px'; grid.parentNode.insertBefore(notice,grid); }
-    notice.style.display = settings.bookingOpen ? 'none' : 'block';
-    notice.textContent = settings.notice;
-    konselorData = Array.isArray(data) ? data : [];
+    catalogReady=Array.isArray(data);
+    if(!catalogReady){updateLandingBooking();throw Error('Daftar konselor belum tersedia');}
+    konselorData = data;
     const statEl = document.getElementById('stat-konselor');
     if (statEl) statEl.textContent = konselorData.filter(k => k.status === 'aktif').length + '+';
     populateTopikChips();
-    renderCurrentMode(); updateLandingBooking();
+    renderCurrentMode(); updateLandingBooking(); syncOpenProfile();
   } catch (err) {
     if(loadId!==catalogLoadId) return;
-    bookingSettings = null; konselorData = []; updateLandingBooking();
-    const oldNotice=document.getElementById('hm-booking-notice'); if(oldNotice) oldNotice.style.display='none';
-    grid.innerHTML = '<div class="empty-state"><p>Gagal memuat data. <button class="card-btn" style="max-width:140px;margin-top:12px;" onclick="loadKonselor()">Coba lagi</button></p></div>';
-  }
+    catalogReady=false; updateLandingBooking(); syncOpenProfile();
+    grid.innerHTML = '<div class="empty-state"><p>Gagal memuat data konselor. <button class="card-btn" style="max-width:140px;margin-top:12px;" onclick="loadKonselor()">Coba lagi</button></p></div>';
+    document.getElementById('jadwal-timeline').innerHTML=grid.innerHTML;
+  } finally {if(loadId===catalogLoadId) catalogBusy=false;}
 }
 
 function populateTopikChips() {
@@ -794,21 +872,21 @@ function renderKonselorGrid() {
   const filtered = konselorData.filter(k => {
     if (!konselorMatchesSearch(k)) return false;
     if (!passesFilters(k, null)) return false;
-    return !filters.time && !filters.day ? true : bookingAllowed(k) && k.slots.some(s => !s.taken && passesFilters(k, s));
+    return !filters.time && !filters.day ? true : !bookingSettings?.bookingOpen || (bookingAllowed(k) && k.slots.some(s => !s.taken && passesFilters(k, s)));
   });
 
   if (!filtered.length) { grid.innerHTML = '<div class="empty-state"><p>Tidak ada konselor dengan filter ini.</p><button class="card-btn" style="max-width:140px;margin:14px auto 0;" onclick="resetFilters()">Reset Filter</button></div>'; return; }
 
   grid.innerHTML = filtered.map(k => {
     const next = bookingAllowed(k) ? k.slots.find(s => !s.taken && passesFilters(k, s)) : null;
-    const full = !bookingAllowed(k) || !k.slots.some(s => !s.taken);
+    const full = !hasBookableSlot(k);
     const totalAvail = bookingAllowed(k) ? k.slots.filter(s => !s.taken && passesFilters(k, s)).length : 0;
     return `
       <div class="konselor-card ${full ? 'busy' : ''}">
         <div class="card-photo" onclick="openModal('${escAttr(k.id)}')">
           ${k.foto ? `<img src="${escAttr(k.foto)}" onerror="this.remove()">` : ''}
           <div class="card-photo-initials">${escHtml(getInitials(k.nama))}</div>
-          <div class="card-status ${full ? 'status-sibuk' : 'status-aktif'}">${full ? 'Jadwal Penuh' : 'Aktif'}</div>
+          <div class="card-status ${full ? 'status-sibuk' : 'status-aktif'}">${full ? (!bookingSettings ? 'Status belum tersedia' : !bookingSettings.bookingOpen ? 'Pendaftaran Ditutup' : 'Jadwal Penuh') : 'Aktif'}</div>
         </div>
         <div class="card-body">
           <div class="card-name">${escHtml(k.nama)}</div>
@@ -818,9 +896,10 @@ function renderKonselorGrid() {
             ? `<div class="next-slot-badge">Tercepat: ${escHtml(formatShortDate(next.iso))} ${escHtml(formatShortTime(next.iso))} <span style="opacity:.65;font-weight:500;">(${totalAvail} slot)</span></div>`
             : `<div class="next-slot-badge empty">Tidak ada slot tersedia</div>`
           }
+          ${full ? `<p class="hm-card-reason">${escHtml(bookingNotice(k))}</p>` : ''}
           <div class="card-actions">
             <button class="card-btn secondary" onclick="openModal('${escAttr(k.id)}')">Lihat Profil</button>
-            <button class="card-btn" onclick='quickBookKonselor(${JSON.stringify(String(k.id))})' ${!next ? 'disabled' : ''}>${full ? 'Jadwal Penuh' : 'Booking'}</button>
+            <button class="card-btn" onclick='quickBookKonselor(${JSON.stringify(String(k.id))})' ${!next ? 'disabled' : ''}>${full ? (!bookingSettings ? 'Belum Tersedia' : !bookingSettings.bookingOpen ? 'Ditutup' : 'Jadwal Penuh') : 'Booking'}</button>
           </div>
         </div>
       </div>
@@ -840,7 +919,7 @@ function renderJadwalTimeline() {
     });
   });
 
-  if (!allSlots.length) { wrap.innerHTML = '<div class="empty-state"><p>Belum ada slot tersedia.</p><button class="card-btn" style="max-width:140px;margin:14px auto 0;" onclick="resetFilters()">Reset Filter</button></div>'; return; }
+  if (!allSlots.length) { const status=getPublicBookingStatus(); const message=status.state==='closed'||status.state==='full'||status.state==='error'?status.title+': '+status.text:'Belum ada slot tersedia untuk filter ini.'; wrap.innerHTML='<div class="empty-state"><p>'+escHtml(message)+'</p><button class="card-btn" style="max-width:180px;margin:14px auto 0;" onclick="resetFilters();setMode(\'konselor\')">Lihat Profil Konselor</button></div>'; return; }
 
   const byDay = {};
   allSlots.forEach(s => { const dateKey = s.iso.slice(0, 10); (byDay[dateKey] = byDay[dateKey] || []).push(s); });
@@ -1209,6 +1288,7 @@ function onConsentChange() {
 document.addEventListener('DOMContentLoaded', () => {
   showView('landing'); loadKonselor();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden && !bookingSubmitting) loadKonselor();});
+  setInterval(refreshBookingStatus,60000);
   document.addEventListener('input', function(e) {
     if (e.target && e.target.id === 'f-cerita') {
       const count = document.getElementById('cerita-count');
